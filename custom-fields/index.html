@@ -52,7 +52,9 @@
   .fig .in{margin:0 auto;padding:24px 20px}
   .fig .in picture+picture{margin-top:16px}
   .figbar{display:block;padding:11px 16px;font:500 11.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.08em;background:#121210;color:#fbfbf9;text-transform:uppercase}
-  .stats{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid #14141216;margin-top:30px;padding-top:26px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 40px;border-top:1px solid #14141216;margin-top:30px;padding-top:26px}
+  .stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(4,1fr)}
+  @media (max-width:520px){.stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,1fr)}}
   .stats .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:36px;line-height:1;display:block;letter-spacing:-.02em}
   .stats .d{font:400 13px/1.4 'Hanken Grotesk',sans-serif;color:#8a8a82}
   .tbl{border-top:1px solid #14141216;margin:8px 0 28px}
@@ -116,7 +118,7 @@
     <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:10px"><picture style="width:100%;display:block"><source srcset="../assets/custom-fields/fields-hero.webp?v=20261119" type="image/webp"><img src="../assets/custom-fields/fields-hero.jpg?v=20261119" fetchpriority="high" decoding="async" width="1600" height="1126" alt="The shipped Manage contact fields modal, offset over HoneyBook's company settings: locked default text fields (full name, email address, phone number, organization, mailing address, private comments) and a custom Birthday date field at the bottom. Behind it, the settings Data management card lists Project fields and Contact fields, both tagged New" style="width:100%;height:auto;display:block"></picture></div>
   </div>
 
-  <section style="max-width:680px;margin:0 auto;padding:0 28px">
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div class="rolegrid" style="padding:52px 0 40px;display:grid;gap:20px">
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'Hanken Grotesk',sans-serif">End-to-end product design</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'Hanken Grotesk',sans-serif">PM · engineering · research</span></div>
@@ -213,7 +215,7 @@
       <p class="label">OUTCOME</p>
       <p class="body">Shipped a custom-fields system that scales from a solo freelancer to a growing team without overwhelming either: users who never open the settings see nothing new, and users who need it get typed, customizable data that follows them into files and emails.</p>
       <p class="body">A few months later, prompted by community requests, another team released a V2 with single-select, multi-select and reordering.</p>
-      <div class="stats" style="gap:44px;padding-top:28px">
+      <div class="stats" style="padding-top:28px">
         <div><span class="n">10K</span><span class="d">companies created at<br>least one custom field</span></div>
         <div><span class="n">15%</span><span class="d">of active companies<br>using custom fields</span></div>
       </div>
@@ -227,7 +229,7 @@
   </section>
 
   <nav class="caserow" aria-label="Case study navigation" style="border-top:1px solid #14141212">
-    <div style="max-width:680px;margin:0 auto;padding:34px 28px;display:flex;justify-content:space-between;gap:24px">
+    <div style="max-width:900px;margin:0 auto;padding:34px 28px;display:flex;justify-content:space-between;gap:24px">
       <a class="prev" href="../selective-communication/" style="align-items:flex-start;text-align:left">
         <span class="nx" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:22px;letter-spacing:-.01em;color:#1a1a17">← Selective Sharing</span>
       </a>
@@ -237,10 +239,10 @@
     </div>
   </nav>
 
-  <footer style="max-width:680px;margin:0 auto;padding:0 28px;padding-top:26px;padding-bottom:60px;border-top:1px solid #14141212;display:flex;flex-direction:column;align-items:center;gap:18px">
+  <footer style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:26px;padding-bottom:60px;border-top:1px solid #14141212;display:flex;flex-direction:column;align-items:center;gap:18px">
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font:400 15px/1.4 'Hanken Grotesk',sans-serif;color:#5f5f58">
       <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="ilink">LinkedIn</a>
-      <a href="../avia-eyal-cv.pdf?v=20261105" target="_blank" rel="noopener" class="ilink">Resume</a>
+      <a href="../avia-eyal-cv.pdf?v=20261129" target="_blank" rel="noopener" class="ilink">Resume</a>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#717684">
       <span>© Avia Eyal 2026 | Tel Aviv</span>

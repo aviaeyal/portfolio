@@ -75,7 +75,9 @@
   .bv-thumb[aria-pressed="true"] span{color:#121210}
   @media (max-width:520px){.bv-thumbs{gap:8px}.bv-thumb span{font-size:9.5px;letter-spacing:.06em}}
   @media (prefers-reduced-motion:reduce){.bv-stage img{transition:none}}
-  .stats{display:flex;gap:40px;flex-wrap:wrap;border-top:1px solid #14141216;margin-top:30px;padding-top:26px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 40px;border-top:1px solid #14141216;margin-top:30px;padding-top:26px}
+  .stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(4,1fr)}
+  @media (max-width:520px){.stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,1fr)}}
   .stats .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:36px;line-height:1;display:block;letter-spacing:-.02em}
   .stats .d{font:400 13px/1.4 'Hanken Grotesk',sans-serif;color:#8a8a82}
   .zoom{cursor:zoom-in}
@@ -97,6 +99,30 @@
   }
   @keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
   @keyframes lbfade{from{opacity:0}to{opacity:1}}
+  .tldr{background:#6b6b6b1a;border-radius:4px;padding:24px;display:flex;flex-direction:column;gap:24px}
+  .tldr-h{font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:40px;line-height:1.2;letter-spacing:.03em;text-transform:uppercase;color:#121210;margin:0;border-bottom:2px solid #5f5f58}
+  .tldr-ba{display:grid;grid-template-columns:1fr 24px 1fr;column-gap:16px;row-gap:14px}
+  .tldr-card{display:contents}
+  .tldr-before>*{grid-column:1}
+  .tldr-after>*{grid-column:3}
+  .tldr-shot{grid-row:1;aspect-ratio:2880/1790;overflow:hidden;border:1px solid #14141216;border-radius:8px;background:#fff}
+  .tldr-shot picture,.tldr-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+  .tldr-cap{grid-row:2}
+  .tldr-k{font:400 12px/1.2 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:#5f5f58;margin:0 0 8px}
+  .tldr-t{font:400 15.5px/1.5 'Hanken Grotesk',sans-serif;color:#3a3a34;margin:0}
+  .tldr-arrow{grid-column:2;grid-row:1;align-self:center;justify-self:center;display:block}
+  .tldr-res{border-top:2px solid #121210;padding-top:20px;display:flex;align-items:center;gap:24px}
+  .tldr-metric{display:flex;align-items:center;gap:12px;flex-shrink:0}
+  .tldr-metric img{display:block}
+  .tldr-n{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:44px;line-height:1;letter-spacing:-.02em;color:#121210}
+  .tldr-res p{font:400 16px/1.5 'Hanken Grotesk',sans-serif;color:#3a3a34;margin:0;max-width:560px}
+  @media (max-width:640px){
+    .tldr{padding:20px}
+    .tldr-ba{grid-template-columns:1fr;row-gap:16px}
+    .tldr-card{display:flex;flex-direction:column;gap:14px}
+    .tldr-arrow{grid-column:auto;grid-row:auto;transform:rotate(90deg)}
+    .tldr-res{flex-direction:column;align-items:flex-start;gap:12px}
+  }
   .rolegrid{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 32px}
   .rolegrid span:last-child{white-space:nowrap}
   @media (max-width:520px){.rolegrid{grid-template-columns:repeat(2,1fr);gap:22px 20px}.rolegrid span:last-child{white-space:normal}}
@@ -131,15 +157,38 @@
     <p class="cap">The redesigned portal, with the customization panel members use to theme it: sidebar navigation, project details, messages, tasks, and files, all carrying the member's own brand.</p>
   </div>
 
-  <section style="max-width:680px;margin:0 auto;padding:0 28px">
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div class="rolegrid" style="padding:52px 0 40px;display:grid;gap:20px">
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'Hanken Grotesk',sans-serif">End-to-end product design</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'Hanken Grotesk',sans-serif">PM · engineering · research</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'Hanken Grotesk',sans-serif">2025</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'Hanken Grotesk',sans-serif">Discovery → ship</span></div>
     </div>
+  </section>
 
-    <div style="padding:52px 0;border-top:1px solid #14141212">
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
+    <div class="tldr">
+      <h2 class="tldr-h">TL;DR</h2>
+      <div class="tldr-ba">
+        <div class="tldr-card tldr-before">
+          <div class="tldr-shot zoom"><picture><source srcset="../assets/client-portal/portal-before.webp" type="image/webp"><img src="../assets/client-portal/portal-before.jpg" loading="lazy" decoding="async" width="700" height="462" alt="The old client portal: a single page with a generic forest cover photo, the project name and date, participant avatars, and a row of tabs (Activity, Files, Payments, Notes, Details) over a plain details card. No branding, no navigation"></picture></div>
+          <div class="tldr-cap"><p class="tldr-k">Before · The challenge</p><p class="tldr-t">Only 10% of clients ever logged into an unbranded, one-page portal. Client experience was the #2 driver of negative NPS.</p></div>
+        </div>
+        <img class="tldr-arrow" src="../assets/client-portal/icon-right.svg" width="22" height="22" alt="">
+        <div class="tldr-card tldr-after">
+          <div class="tldr-shot zoom"><picture><source srcset="../assets/client-portal/portal-after-tldr.webp" type="image/webp"><img src="../assets/client-portal/portal-after-tldr.jpg" loading="lazy" decoding="async" width="1600" height="994" alt="The redesigned portal in a caterer's brand: a peach sidebar with Overview, Activity, Tasks, Files, Payments and Notes, a cover photo of tacos over the Rehearsal Dinner project, a project details card and a messages panel"></picture></div>
+          <div class="tldr-cap"><p class="tldr-k">After · What I did</p><p class="tldr-t">I redesigned the client experience and concept-tested it with 16 members. Scoped an MVP and shipped side navigation, an overview page and member-set branding.</p></div>
+        </div>
+      </div>
+      <div class="tldr-res">
+        <div class="tldr-metric"><img src="../assets/client-portal/icon-trend.svg" width="22" height="22" alt=""><span class="tldr-n">22.6%</span></div>
+        <p>of clients now log in, up from 10%. Portal sharing and branding adoption both beat their targets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
+    <div style="padding:52px 0">
       <p class="label">CONTEXT</p>
       <p class="body">The client portal is a hub where clients log in (via link, password, or access code) to reach project activity, smart files, messages, payments, and key details shared by the member. The previous portal fell short of its original promise: a page with no branding, no customization, and no way for a member to make it feel like their own business, and it showed in the numbers, only 10% of clients ever logged into it.</p>
       <p class="body">Research into what members felt HoneyBook wasn't delivering on kept surfacing the same theme: client experience was the biggest product driver of negative NPS. It was also an area where competitors had invested more than we had, after years of it being deprioritized. Our prediction was that investing in the client portal would reinforce our role as a trusted business partner, providing real, tangible value.</p>
@@ -225,7 +274,7 @@
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">OUTCOME</p>
       <p class="body">Shipped a rebranded portal with side navigation, an overview page, full member-set branding, and an improved login and authentication experience, aimed at the problem that started it: a portal that only 10% of clients ever logged into. Once it looked like their own business, members put it in front of clients far more, and the share of clients logging in climbed to 22.6% over the 30 days post release. Both portal sharing and take-up of the new branding controls ran well past their targets.</p>
-      <div class="stats" style="gap:44px;padding-top:28px">
+      <div class="stats" style="padding-top:28px">
         <div><span class="n">22.6%</span><span class="d">of clients now log into the<br>portal, up from 10% before</span></div>
         <div><span class="n">+17%</span><span class="d">more members sharing<br>their portal · goal was 10%</span></div>
         <div><span class="n">30%</span><span class="d">of active-portal members<br>personalized branding · goal was 20%</span></div>
@@ -235,7 +284,7 @@
   </section>
 
   <nav class="caserow" aria-label="Case study navigation" style="border-top:1px solid #14141212">
-    <div style="max-width:680px;margin:0 auto;padding:34px 28px;display:flex;justify-content:space-between;gap:24px">
+    <div style="max-width:900px;margin:0 auto;padding:34px 28px;display:flex;justify-content:space-between;gap:24px">
       <a class="prev" href="../custom-fields/" style="align-items:flex-start;text-align:left">
         <span class="nx" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:22px;letter-spacing:-.01em;color:#1a1a17">← Custom Fields</span>
       </a>
@@ -245,10 +294,10 @@
     </div>
   </nav>
 
-  <footer style="max-width:680px;margin:0 auto;padding:0 28px;padding-top:26px;padding-bottom:60px;border-top:1px solid #14141212;display:flex;flex-direction:column;align-items:center;gap:18px">
+  <footer style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:26px;padding-bottom:60px;border-top:1px solid #14141212;display:flex;flex-direction:column;align-items:center;gap:18px">
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font:400 15px/1.4 'Hanken Grotesk',sans-serif;color:#5f5f58">
       <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="ilink">LinkedIn</a>
-      <a href="../avia-eyal-cv.pdf?v=20261105" target="_blank" rel="noopener" class="ilink">Resume</a>
+      <a href="../avia-eyal-cv.pdf?v=20261129" target="_blank" rel="noopener" class="ilink">Resume</a>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#717684">
       <span>© Avia Eyal 2026 | Tel Aviv</span>
