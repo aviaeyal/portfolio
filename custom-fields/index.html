@@ -23,7 +23,9 @@
 <helmet data-dc-atomics>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Hanken+Grotesk:ital,wght@0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../assets/tldr.css?v=20261203" rel="stylesheet">
+<link href="../assets/case.css?v=20261204e" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
   body{margin:0;background:#fbfbf9;color:#121210;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -52,7 +54,7 @@
   .fig .in{margin:0 auto;padding:24px 20px}
   .fig .in picture+picture{margin-top:16px}
   .figbar{display:block;padding:11px 16px;font:500 11.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.08em;background:#121210;color:#fbfbf9;text-transform:uppercase}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px 40px;border-top:1px solid #14141216;margin-top:30px;padding-top:26px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px 40px;border-top:1px solid #14141216;margin-top:30px;padding-top:26px}
   .stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(4,1fr)}
   @media (max-width:520px){.stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,1fr)}}
   .stats .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:36px;line-height:1;display:block;letter-spacing:-.02em}
@@ -109,7 +111,8 @@
   </div>
 
   <header style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:60px;padding-bottom:44px">
-    <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#8a8a82;margin:0 0 22px">HONEYBOOK · DATA · 2023</p>
+    <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#8a8a82;margin:0 0 12px">HONEYBOOK · DATA · 2023</p>
+    <p style="font:italic 300 14px/26px 'Hanken Grotesk',sans-serif;color:#525660;max-width:540px;margin:0 0 22px">HoneyBook is all-in-one software that independent service businesses use to manage clients, contracts and payments</p>
     <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(40px,6vw,63.5px);line-height:1;letter-spacing:-.025em;margin:0 0 24px;max-width:16ch">Custom Fields</h1>
     <p style="font:400 21px/1.55 'Hanken Grotesk',sans-serif;color:#454540;max-width:46ch;margin:0">How do you let every business add the details unique to their work, keep them easy to find and use, without overcomplicating the product?</p>
   </header>
@@ -126,7 +129,26 @@
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'Hanken Grotesk',sans-serif">Scoping → ship</span></div>
     </div>
 
-    <div style="padding:52px 0;border-top:1px solid #14141212">
+    <div class="tldr">
+      <h2 class="tldr-h">TL;DR</h2>
+      <div class="tldr-ba">
+        <div class="tldr-card tldr-before">
+          <div class="tldr-shot contain zoom"><picture><source srcset="../assets/custom-fields/fields-before.webp" type="image/webp"><img src="../assets/custom-fields/fields-before.jpg" loading="lazy" decoding="async" width="592" height="763" alt="The old Customize project details modal: locked default fields and one short-text slot"></picture></div>
+          <div class="tldr-cap"><p class="tldr-k">Before · The challenge</p><p class="tldr-t">Contacts had no custom fields at all; projects had a few locked fields and one short-text slot. Customization scored 3.5/5 in a survey of 789 users.</p></div>
+        </div>
+        <img class="tldr-arrow" src="../assets/client-portal/icon-right.svg" width="22" height="22" alt="">
+        <div class="tldr-card tldr-after">
+          <div class="tldr-shot zoom"><picture><source srcset="../assets/custom-fields/fields-contact.webp" type="image/webp"><img src="../assets/custom-fields/fields-contact.jpg" loading="lazy" decoding="async" width="1396" height="1058" alt="The new Manage contact fields modal in company settings: locked default fields, an Add custom field link and a custom Birthday date field" style="object-position:center 40%"></picture></div>
+          <div class="tldr-cap"><p class="tldr-k">After · What I did</p><p class="tldr-t">I designed a new contact fields modal and redesigned the project fields modal, adding typed custom fields and control over what clients see. Scoped an MVP with five field types.</p></div>
+        </div>
+      </div>
+      <div class="tldr-res">
+        <div class="tldr-metric"><img src="../assets/client-portal/icon-trend.svg" width="22" height="22" alt=""><span class="tldr-n">10K</span></div>
+        <p>companies created at least one custom field, about 15% of active companies, as of the end of the staged rollout.</p>
+      </div>
+    </div>
+
+    <div style="padding:52px 0">
       <p class="label">CONTEXT</p>
       <p class="body">No two service businesses track the same things. A photographer cares about shoot locations; a coach about session counts. HoneyBook’s project and contact records were mostly fixed: a handful of locked default fields, plus a generic short-text slot on projects, and nothing custom at all on contacts. Everything else went into notes and manual workarounds, and the same gap kept surfacing independently across users: requests to track referrals and important dates, to build fully custom field mappings, to decide which fields are visible to their client, and simply to add more fields to a client record.</p>
       <p class="body">The challenge wasn’t just adding fields: it was making them work everywhere users would need, making them easy to find, and doing it while keeping the product simple for people who don't need them.</p>
@@ -148,8 +170,8 @@
       <div class="fig zoom"><span class="figbar">Users' top priorities by segment</span><div class="in" style="max-width:570px"><picture><source srcset="../assets/custom-fields/research-priorities.webp" type="image/webp"><img src="../assets/custom-fields/research-priorities.jpg" loading="lazy" width="1140" height="562" alt="Stacked bar chart answering Which of the following are top priorities for you and your business right now, for consultants, well-performing users and everyone else. Business efficiency, client experience, marketing and branding, organization and increase revenue are outlined in every row, each at roughly 8 to 14 percent"></picture></div></div>
       <p class="cap">Top business priorities by segment. Efficiency and organization, the two jobs custom fields serve, rank in the top five for every segment.</p>
       <div class="stats">
-        <div><span class="n">3.5/5</span><span class="d">customization rating,<br>n=789 user survey</span></div>
-        <div><span class="n">26%</span><span class="d">named efficiency as the top<br>benefit of joining HoneyBook</span></div>
+        <div><span class="n">3.5/5</span><span class="d">customization rating, n=789 user survey</span></div>
+        <div><span class="n">26%</span><span class="d">named efficiency as the top benefit of joining HoneyBook</span></div>
       </div>
     </div>
 
@@ -216,8 +238,8 @@
       <p class="body">Shipped a custom-fields system that scales from a solo freelancer to a growing team without overwhelming either: users who never open the settings see nothing new, and users who need it get typed, customizable data that follows them into files and emails.</p>
       <p class="body">A few months later, prompted by community requests, another team released a V2 with single-select, multi-select and reordering.</p>
       <div class="stats" style="padding-top:28px">
-        <div><span class="n">10K</span><span class="d">companies created at<br>least one custom field</span></div>
-        <div><span class="n">15%</span><span class="d">of active companies<br>using custom fields</span></div>
+        <div><span class="n">10K</span><span class="d">companies created at least one custom field</span></div>
+        <div><span class="n">15%</span><span class="d">of active companies using custom fields</span></div>
       </div>
       <p class="cap" style="margin-top:14px">Figures as of the end of the rollout test.</p>
     </div>

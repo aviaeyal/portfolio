@@ -1,0 +1,10 @@
+/* Case study layout, shared by all case pages.
+   The page column is 900px; running text is capped at 700px (about 75-80 characters at 18px),
+   centred in the column, while figures stay full width. */
+section > div > p,
+section > div > ul,
+section > div > ol,
+section > div > div.body,
+section > div > div.stats,
+section > div > div.tbl,
+section > div > div[style*="minmax(130px"]{max-width:700px;margin-left:max(0px,calc((100% - 700px) / 2))!important;margin-right:auto!important}
