@@ -27,10 +27,10 @@
 <helmet data-dc-atomics="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&amp;family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&amp;family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
-  body{margin:0;background:#fbfbf9;color:#121210;font-family:'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#fbfbf9;color:#121210;font-family:'Merriweather Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   ::selection{background:#12121012}
   a{color:inherit}
   .wrap{max-width:900px;margin:0 auto;padding:0 28px}
@@ -38,7 +38,7 @@
   .navlink:hover{color:#121210}
   .label{font:400 13.5px/1 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:#717684;margin:0}
   .heroname{display:flex;align-items:center;gap:16px}
-  .heroname h1{font:500 clamp(40px,9vw,67.5px)/1.1 'Hanken Grotesk',sans-serif;letter-spacing:-.015em;color:#20211e;margin:0}
+  .heroname h1{font:500 clamp(40px,9vw,67.5px)/1.1 'Merriweather Sans',sans-serif;letter-spacing:-.015em;color:#20211e;margin:0}
   .heroname h1 img{display:block;width:min(380px,calc(100vw - 176px));height:auto}
   .heroname .photo{width:120px;height:120px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#f1f0ea}
   .chips{display:flex;flex-wrap:wrap;gap:12px 24px;margin:22px 0 0}
@@ -51,7 +51,7 @@
   .wrow h2{margin:0}
   .wlink{display:block;width:fit-content;max-width:100%}
   .wrow:last-child{border-bottom:0}
-  .wrow .wt{font:500 25px/1.2 'Hanken Grotesk',sans-serif;letter-spacing:-.018em;color:#20211e;margin:0;transition:color .2s var(--ease),text-decoration-color .2s var(--ease)}
+  .wrow .wt{font:700 25px/1.25 'Merriweather',Georgia,serif;letter-spacing:-.005em;color:#20211e;margin:0;transition:color .2s var(--ease),text-decoration-color .2s var(--ease)}
   .wrow:has(a:hover) .wt{color:#000}
   .wt{display:inline-block;text-decoration:underline 1px transparent;text-underline-offset:5px}
   .wrow:has(.wlink:hover) .wt{text-decoration-color:currentColor}
@@ -60,12 +60,12 @@
   .wt::after{content:'→';display:inline-block;margin-left:8px;opacity:0;transform:translateX(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
   .wt:hover{text-decoration-color:currentColor}
   .wt:hover::after{opacity:1;transform:translateX(0)}
-  .wmeta{font:400 14px/1.4 'Hanken Grotesk',sans-serif;color:#717684;margin:4px 0 0}
-  .wout{font:400 16px/1.5 'Hanken Grotesk',sans-serif;color:#5f5f58;margin:8px 0 0;max-width:800px}
+  .wmeta{font:400 13px/1.4 'IBM Plex Mono',monospace;color:#717684;margin:4px 0 0}
+  .wout{font:400 16px/1.5 'Merriweather Sans',sans-serif;color:#5f5f58;margin:8px 0 0;max-width:800px}
   .wimg{display:block;width:800px;max-width:100%;height:auto;margin-top:18px;border-radius:4px;box-shadow:0 1px 19.4px #0000001f;transform-origin:left center;transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
   .wimg:hover{box-shadow:0 4px 28px #0000002e}
   @media (prefers-reduced-motion:no-preference){.wimg:hover{transform:scale(1.02)}}
-  .bio p{font:300 18px/1.625 'Hanken Grotesk',sans-serif;color:#393a36;margin:0 0 30px}
+  .bio p{font:300 18px/1.625 'Merriweather Sans',sans-serif;color:#393a36;margin:0 0 30px}
   .bio p:last-child{margin:0}
   .biolink{text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:color .15s}
   .biolink span{text-underline-offset:3px;text-decoration-thickness:1px}
@@ -76,10 +76,10 @@
   .fact{padding:0 0 24px;margin:0 0 18px;border-bottom:1px solid #e9eae6}
   .fact.last{border-bottom:0;margin:0}
   .fact .label{display:block;margin-bottom:8px}
-  .fact span+span{font:400 16px/1.5 'Hanken Grotesk',sans-serif;color:#20211e}
+  .fact span+span{font:400 16px/1.5 'Merriweather Sans',sans-serif;color:#20211e}
   .caps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
-  .caps span{font:400 13.5px/1 'Hanken Grotesk',sans-serif;color:#70716a;border:1px solid #d6d7d1;border-radius:30px;padding:5px 13px}
-  .contactbtn{display:inline-flex;align-items:center;gap:5px;font:400 17px/1 'Hanken Grotesk',sans-serif;color:#f3f3ef;text-decoration:none;border:1px solid #42433c;border-radius:2px;padding:0 20px;height:48px;transition:border-color .2s var(--ease)}
+  .caps span{font:400 13.5px/1 'Merriweather Sans',sans-serif;color:#70716a;border:1px solid #d6d7d1;border-radius:30px;padding:5px 13px}
+  .contactbtn{display:inline-flex;align-items:center;gap:5px;font:400 17px/1 'Merriweather Sans',sans-serif;color:#f3f3ef;text-decoration:none;border:1px solid #42433c;border-radius:2px;padding:0 20px;height:48px;transition:border-color .2s var(--ease)}
   .contactbtn:hover{border-color:#f3f3ef}
   .contactbtn .copyico{margin-left:3px;opacity:0;transition:opacity .2s var(--ease)}
   .contactbtn:hover .copyico,.contactbtn:focus-visible .copyico{opacity:1}
@@ -125,8 +125,8 @@
 </template>
 <div style="background:{{ bgColor }};min-height:100vh">
 <nav class="topnav" style="position:sticky;top:0;z-index:50;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid #14141216;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 34px;height:60px">
-  <a href="#top" style="font:600 16px/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.01em;text-decoration:none;color:#121210">Avia Eyal</a>
-  <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'Hanken Grotesk',sans-serif;color:#5f5f58">
+  <a href="#top" style="font:600 16px/1 'Merriweather',Georgia,serif;letter-spacing:-.01em;text-decoration:none;color:#121210">Avia Eyal</a>
+  <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'Merriweather Sans',sans-serif;color:#5f5f58">
     <a href="#top" class="navlink">Work</a>
     <a href="#about" class="navlink">About</a>
     <a href="#contact" class="navlink">Contact</a>
@@ -140,7 +140,7 @@
       <div class="photo"><picture style="width:100%;height:100%;display:block"><source srcset="assets/photo/avia-eyal.webp" type="image/webp"><img src="assets/photo/avia-eyal.jpg" fetchpriority="high" alt="Portrait of Avia Eyal" style="width:100%;height:100%;object-fit:cover;display:block"></picture></div>
       <h1><img src="assets/lettering/hi-im-avia.webp" width="760" height="121" alt="Hi! I’m Avia" fetchpriority="high"></h1>
     </div>
-    <p style="font:300 18px/1.625 'Hanken Grotesk',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">A senior product designer with 10+ years in tech (most of it in B2B SaaS), starting in QA and test automation. I design the complex parts of software (editors, navigation, product migrations), from defining the problem through shipped UI. I studied visual communications at Bezalel and neuroscience at Tel Aviv University.</p>
+    <p style="font:300 18px/1.625 'Merriweather Sans',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">A senior product designer with 10+ years in tech (most of it in B2B SaaS), starting in QA and test automation. I design the complex parts of software (editors, navigation, product migrations), from defining the problem through shipped UI. I studied visual communications at Bezalel and neuroscience at Tel Aviv University.</p>
     <div class="chips">
       <a href="mailto:aviaeyal@gmail.com" class="chip" data-copy-email>Email<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" style="margin-top:-1px"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></a>
       <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="chip">LinkedIn<span aria-hidden="true">↗</span></a>
@@ -222,7 +222,7 @@
   <div class="wrap" style="padding-top:72px;padding-bottom:72px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:40px">
     <div>
       <p class="label" style="color:#91928a;margin-bottom:16px">Get in touch</p>
-      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:500;font-size:clamp(43px,6.5vw,67.5px);line-height:1;letter-spacing:-.06em;color:#fff;margin:0">Say hi</h2>
+      <h2 style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(43px,6.5vw,67.5px);line-height:1;letter-spacing:-.06em;color:#fff;margin:0">Say hi</h2>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
       <a href="mailto:aviaeyal@gmail.com" class="contactbtn" data-copy-email><!--email_off-->aviaeyal@gmail.com<!--/email_off--><svg class="copyico" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></a>
