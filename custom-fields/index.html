@@ -23,12 +23,12 @@
 <helmet data-dc-atomics>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="../assets/tldr.css?v=20261205c" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../assets/tldr.css?v=20261206" rel="stylesheet">
 <link href="../assets/case.css?v=20261205c" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
-  body{margin:0;background:#fbfbf9;color:#121210;font-family:'Merriweather Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#fbfbf9;color:#121210;font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   ::selection{background:#12121012}
   a{color:inherit}
   .backlink .nm{transition:color .2s var(--ease)}
@@ -44,7 +44,7 @@
   .navlink:hover{color:#121210}
   .ilink{text-decoration:none;border-bottom:1px solid #12121033;padding-bottom:1px;transition:border-color .2s var(--ease)}
   .ilink:hover{border-bottom-color:#121210}
-  .body{font:300 18px/1.75 'Merriweather Sans',sans-serif;color:#3a3a34;margin:0 0 18px}
+  .body{font:400 18px/1.75 'Montserrat',sans-serif;color:#3a3a34;margin:0 0 18px}
   .body:last-child{margin-bottom:0}
   .body em{font-style:italic;color:#1a1a17}
   .label{font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#717684;margin:0 0 22px}
@@ -58,13 +58,13 @@
   .stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(4,1fr)}
   @media (max-width:520px){.stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,1fr)}}
   .stats .n{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em}
-  .stats .d{font:400 13px/1.4 'Merriweather Sans',sans-serif;color:#8a8a82}
+  .stats .d{font:400 13px/1.4 'Montserrat',sans-serif;color:#8a8a82}
   .tbl{border-top:1px solid #14141216;margin:8px 0 28px}
   .tbl .r{display:grid;gap:20px;padding:14px 0;border-bottom:1px solid #14141212}
   .tbl.c2 .r{grid-template-columns:1fr 2.6fr}
   .tbl.c3 .r{grid-template-columns:1fr 1fr 1.4fr}
   .tbl .r.h span{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;text-transform:uppercase}
-  .tbl .r span{font:400 15px/1.45 'Merriweather Sans',sans-serif;color:#5f5f58}
+  .tbl .r span{font:400 15px/1.45 'Montserrat',sans-serif;color:#5f5f58}
   .tbl .r span:first-child{font-weight:500;color:#1a1a17}
   .tbl .r span:nth-child(3){color:#8a8a82}
   @media (max-width:520px){.tbl.c3 .r{grid-template-columns:1fr 1fr}.tbl.c3 .r span:nth-child(3){grid-column:1/-1;margin-top:-10px}.tbl.c3 .h span:nth-child(3){display:none}}
@@ -73,7 +73,7 @@
   .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:#121210f2;padding:4vh 6vw}
   .lb.open{display:flex}
   .lb img{max-width:100%;max-height:min(860px,92vh);object-fit:contain;border-radius:8px}
-  .lb-btn{position:absolute;background:#fbfbf91a;border:1px solid #fbfbf94d;color:#fbfbf9;width:46px;height:46px;border-radius:50%;font:400 23.5px/1 'Merriweather Sans',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s var(--ease)}
+  .lb-btn{position:absolute;background:#fbfbf91a;border:1px solid #fbfbf94d;color:#fbfbf9;width:46px;height:46px;border-radius:50%;font:400 23.5px/1 'Montserrat',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s var(--ease)}
   .lb-btn:hover{background:#fbfbf933}
   .lb-btn:focus-visible{outline:2px solid #fbfbf9;outline-offset:2px}
   .lb-close{top:18px;right:18px;font-size:18px}
@@ -98,7 +98,7 @@
 
   <nav class="topnav" style="position:sticky;top:0;z-index:50;background:#fbfbf9f2;backdrop-filter:blur(8px);border-bottom:1px solid #14141216;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 34px;height:60px">
     <a href="../" style="font:600 16px/1 'Merriweather',Georgia,serif;letter-spacing:-.01em;text-decoration:none;color:#121210">Avia Eyal</a>
-    <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'Merriweather Sans',sans-serif;color:#5f5f58">
+    <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'Montserrat',sans-serif;color:#5f5f58">
       <a href="../" class="navlink" style="text-decoration:none;color:#121210">Work</a>
       <a href="../#about" class="navlink" style="text-decoration:none">About</a>
       <a href="../#contact" class="navlink" style="text-decoration:none">Contact</a>
@@ -106,15 +106,15 @@
   </nav>
 
   <div style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:28px;display:flex;align-items:center;justify-content:space-between">
-    <a class="backlink" href="../" style="font:400 14px/1 'Merriweather Sans',sans-serif;color:#8a8a82;text-decoration:none">← <span class="nm" style="color:#5f5f58">Avia Eyal</span></a>
+    <a class="backlink" href="../" style="font:400 14px/1 'Montserrat',sans-serif;color:#8a8a82;text-decoration:none">← <span class="nm" style="color:#5f5f58">Avia Eyal</span></a>
     <span style="font:500 12.5px/1 'IBM Plex Mono',monospace;color:#717684">03 / 03</span>
   </div>
 
   <header style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:60px;padding-bottom:44px">
     <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#8a8a82;margin:0 0 12px">HONEYBOOK · DATA · 2023</p>
-    <p style="font:italic 300 14px/26px 'Merriweather Sans',sans-serif;color:#525660;max-width:540px;margin:0 0 22px">HoneyBook is all-in-one software that independent service businesses use to manage clients, contracts and payments</p>
+    <p style="font:italic 400 14px/26px 'Montserrat',sans-serif;color:#525660;max-width:540px;margin:0 0 22px">HoneyBook is all-in-one software that independent service businesses use to manage clients, contracts and payments</p>
     <h1 style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,63.5px);line-height:1;letter-spacing:-.01em;margin:0 0 24px;max-width:16ch">Custom Fields</h1>
-    <p style="font:400 21px/1.55 'Merriweather Sans',sans-serif;color:#454540;max-width:46ch;margin:0">How do you let every business add the details unique to their work, keep them easy to find and use, without overcomplicating the product?</p>
+    <p style="font:400 21px/1.55 'Montserrat',sans-serif;color:#454540;max-width:46ch;margin:0">How do you let every business add the details unique to their work, keep them easy to find and use, without overcomplicating the product?</p>
   </header>
 
   <div style="max-width:900px;margin:0 auto;padding:0 28px">
@@ -123,10 +123,10 @@
 
   <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div class="rolegrid" style="padding:52px 0 40px;display:grid;gap:20px">
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">End-to-end product design</span></div>
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">PM · engineering · research</span></div>
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">2023</span></div>
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">Scoping → ship</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">End-to-end product design</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">PM · engineering · research</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">2023</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">Scoping → ship</span></div>
     </div>
 
     <div class="tldr">
@@ -262,7 +262,7 @@
   </nav>
 
   <footer style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:26px;padding-bottom:60px;border-top:1px solid #14141212;display:flex;flex-direction:column;align-items:center;gap:18px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font:400 15px/1.4 'Merriweather Sans',sans-serif;color:#5f5f58">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font:400 15px/1.4 'Montserrat',sans-serif;color:#5f5f58">
       <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="ilink">LinkedIn</a>
       <a href="../avia-eyal-cv.pdf?v=20261129" target="_blank" rel="noopener" class="ilink">Resume</a>
     </div>

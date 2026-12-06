@@ -23,12 +23,12 @@
 <helmet data-dc-atomics>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&family=Merriweather+Sans:ital,wght@0,300..800;1,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="../assets/tldr.css?v=20261205c" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="../assets/tldr.css?v=20261206" rel="stylesheet">
 <link href="../assets/case.css?v=20261205c" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
-  body{margin:0;background:#fbfbf9;color:#121210;font-family:'Merriweather Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#fbfbf9;color:#121210;font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   ::selection{background:#12121012}
   a{color:inherit}
   .backlink .nm{transition:color .2s var(--ease)}
@@ -44,7 +44,7 @@
   .navlink:hover{color:#121210}
   .ilink{text-decoration:none;border-bottom:1px solid #12121033;padding-bottom:1px;transition:border-color .2s var(--ease)}
   .ilink:hover{border-bottom-color:#121210}
-  .body{font:300 18px/1.75 'Merriweather Sans',sans-serif;color:#3a3a34;margin:0 0 18px}
+  .body{font:400 18px/1.75 'Montserrat',sans-serif;color:#3a3a34;margin:0 0 18px}
   .body:last-child{margin-bottom:0}
   .body ul{margin:10px 0 0;padding-left:22px}
   .body li{margin:0 0 8px}
@@ -57,7 +57,7 @@
   .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
   .cmp .cmp-before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
   .cmp .cmp-bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#121210;transform:translateX(-1px);pointer-events:none}
-  .cmp .cmp-knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#121210;color:#fbfbf9;display:flex;align-items:center;justify-content:center;font:400 16px/1 'Merriweather Sans',sans-serif;letter-spacing:-.05em;box-shadow:0 2px 10px #12121040;pointer-events:none}
+  .cmp .cmp-knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#121210;color:#fbfbf9;display:flex;align-items:center;justify-content:center;font:400 16px/1 'Montserrat',sans-serif;letter-spacing:-.05em;box-shadow:0 2px 10px #12121040;pointer-events:none}
   .cmp .cmp-tag{position:absolute;top:10px;padding:6px 9px;font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;border-radius:4px;pointer-events:none}
   .cmp .cmp-tag-old{left:10px;background:#e9e7e0;color:#5f5f58}
   .cmp .cmp-tag-new{right:10px;background:#121210;color:#fbfbf9}
@@ -81,13 +81,13 @@
   .stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(4,1fr)}
   @media (max-width:520px){.stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,1fr)}}
   .stats .n{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em}
-  .stats .d{font:400 13px/1.4 'Merriweather Sans',sans-serif;color:#8a8a82}
+  .stats .d{font:400 13px/1.4 'Montserrat',sans-serif;color:#8a8a82}
   .zoom{cursor:zoom-in}
   .zoom:focus-visible{outline:2px solid #121210;outline-offset:2px}
   .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:#121210f2;padding:4vh 6vw}
   .lb.open{display:flex}
   .lb img{max-width:100%;max-height:min(860px,92vh);object-fit:contain;border-radius:8px}
-  .lb-btn{position:absolute;background:#fbfbf91a;border:1px solid #fbfbf94d;color:#fbfbf9;width:46px;height:46px;border-radius:50%;font:400 23.5px/1 'Merriweather Sans',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s var(--ease)}
+  .lb-btn{position:absolute;background:#fbfbf91a;border:1px solid #fbfbf94d;color:#fbfbf9;width:46px;height:46px;border-radius:50%;font:400 23.5px/1 'Montserrat',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s var(--ease)}
   .lb-btn:hover{background:#fbfbf933}
   .lb-btn:focus-visible{outline:2px solid #fbfbf9;outline-offset:2px}
   .lb-close{top:18px;right:18px;font-size:18px}
@@ -112,7 +112,7 @@
 
   <nav class="topnav" style="position:sticky;top:0;z-index:50;background:#fbfbf9f2;backdrop-filter:blur(8px);border-bottom:1px solid #14141216;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 34px;height:60px">
     <a href="../" style="font:600 16px/1 'Merriweather',Georgia,serif;letter-spacing:-.01em;text-decoration:none;color:#121210">Avia Eyal</a>
-    <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'Merriweather Sans',sans-serif;color:#5f5f58">
+    <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'Montserrat',sans-serif;color:#5f5f58">
       <a href="../" class="navlink" style="text-decoration:none;color:#121210">Work</a>
       <a href="../#about" class="navlink" style="text-decoration:none">About</a>
       <a href="../#contact" class="navlink" style="text-decoration:none">Contact</a>
@@ -120,15 +120,15 @@
   </nav>
 
   <div style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:28px;display:flex;align-items:center;justify-content:space-between">
-    <a class="backlink" href="../" style="font:400 14px/1 'Merriweather Sans',sans-serif;color:#8a8a82;text-decoration:none">← <span class="nm" style="color:#5f5f58">Avia Eyal</span></a>
+    <a class="backlink" href="../" style="font:400 14px/1 'Montserrat',sans-serif;color:#8a8a82;text-decoration:none">← <span class="nm" style="color:#5f5f58">Avia Eyal</span></a>
     <span style="font:500 12.5px/1 'IBM Plex Mono',monospace;color:#717684">01 / 03</span>
   </div>
 
   <header style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:60px;padding-bottom:44px">
     <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#8a8a82;margin:0 0 12px">HONEYBOOK · CLIENT EXPERIENCE · 2025</p>
-    <p style="font:italic 300 14px/26px 'Merriweather Sans',sans-serif;color:#525660;max-width:540px;margin:0 0 22px">HoneyBook is all-in-one software that independent service businesses use to manage clients, contracts and payments</p>
+    <p style="font:italic 400 14px/26px 'Montserrat',sans-serif;color:#525660;max-width:540px;margin:0 0 22px">HoneyBook is all-in-one software that independent service businesses use to manage clients, contracts and payments</p>
     <h1 style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,63.5px);line-height:1;letter-spacing:-.01em;margin:0 0 24px;max-width:16ch">Client Portal</h1>
-    <p style="font:400 21px/1.55 'Merriweather Sans',sans-serif;color:#454540;max-width:46ch;margin:0">How do you make a portal feel professional and branded, giving design freedom to the member, while keeping it scalable and consistent?</p>
+    <p style="font:400 21px/1.55 'Montserrat',sans-serif;color:#454540;max-width:46ch;margin:0">How do you make a portal feel professional and branded, giving design freedom to the member, while keeping it scalable and consistent?</p>
   </header>
 
   <div style="max-width:900px;margin:0 auto;padding:0 28px">
@@ -138,10 +138,10 @@
 
   <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div class="rolegrid" style="padding:52px 0 40px;display:grid;gap:20px">
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">End-to-end product design</span></div>
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">PM · engineering · research</span></div>
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">2025</span></div>
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'Merriweather Sans',sans-serif">Discovery → ship</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">End-to-end product design</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">PM · engineering · research</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">2025</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'Montserrat',sans-serif">Discovery → ship</span></div>
     </div>
   </section>
 
@@ -274,7 +274,7 @@
   </nav>
 
   <footer style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:26px;padding-bottom:60px;border-top:1px solid #14141212;display:flex;flex-direction:column;align-items:center;gap:18px">
-    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font:400 15px/1.4 'Merriweather Sans',sans-serif;color:#5f5f58">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font:400 15px/1.4 'Montserrat',sans-serif;color:#5f5f58">
       <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="ilink">LinkedIn</a>
       <a href="../avia-eyal-cv.pdf?v=20261129" target="_blank" rel="noopener" class="ilink">Resume</a>
     </div>
