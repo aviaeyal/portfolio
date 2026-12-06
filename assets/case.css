@@ -17,3 +17,51 @@ section > div > p.cap{max-width:none;margin-left:2px!important;margin-right:2px!
 section > div > p.cap.w600{max-width:600px;margin-left:auto!important;margin-right:auto!important}
 /* A note under a stat row stays with the stats in the text column. */
 section > div > div.stats + p.cap{max-width:700px;margin-left:max(0px,calc((100% - 700px) / 2))!important;margin-right:auto!important}
+
+/* Side case nav: previous/next case pinned in the page gutters while scrolling.
+   Each link is centred in its gutter ((viewport - 900px) / 2). Shown only when the gutter fits it;
+   narrower screens use the case row at the bottom. Hidden once the bottom case row is on screen. */
+.sidenav{display:none}
+@media (min-width:1320px){
+  .sidenav{display:block}
+  .sidenav a{position:fixed;bottom:34px;z-index:40;display:flex;flex-direction:column;font:500 20px/28px 'Merriweather',Georgia,serif;letter-spacing:-.01em;color:#1a1a17;text-decoration:none;white-space:nowrap;transition:opacity .4s var(--ease,ease),visibility .4s}
+  .sidenav .sn-prev{left:calc(25% - 225px);transform:translateX(-50%);align-items:flex-end;text-align:right}
+  .sidenav .sn-next{right:calc(25% - 225px);transform:translateX(50%);align-items:flex-start;text-align:left}
+  .sidenav .sn-arrow{display:inline-block;transition:transform .25s var(--ease,ease)}
+  .sidenav .sn-label{font-size:16px;letter-spacing:-.01em;color:#717684}
+  .sidenav .sn-title{transition:color .2s var(--ease,ease)}
+  .sidenav .sn-prev:hover .sn-arrow{transform:translateX(-6px)}
+  .sidenav .sn-next:hover .sn-arrow{transform:translateX(6px)}
+  .sidenav a:hover .sn-title{color:#000}
+  .sidenav a:focus-visible{outline:2px solid #121210;outline-offset:6px;border-radius:2px}
+  .sidenav.off a{opacity:0;visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){.sidenav a,.sidenav .sn-arrow{transition:none}}
+
+/* Below the side-nav breakpoint the bottom case row becomes a fixed bar that always shows.
+   !important overrides the row's inline padding and font size. */
+@media (max-width:1319px){
+  .caserow{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fbfbf9f2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #14141216!important;padding-bottom:env(safe-area-inset-bottom)}
+  .caserow > div{padding:16px 28px!important}
+  .caserow .nx{font-size:17px!important;line-height:24px}
+  .caserow .prev:hover{transform:translateX(-6px)}
+  .caserow .next:hover{transform:translateX(6px)}
+  body{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
+}
+@media (max-width:400px){
+  .caserow > div{padding:16px 20px!important}
+  .caserow .nx{font-size:15px!important}
+}
+
+/* Top pager ("01 / 03"): prev/next arrows either side of the count. They sit outside its box,
+   so the count doesn't move. Shown on hover or keyboard focus; not on touch screens, which have the fixed bottom bar. */
+.pager{position:relative;display:inline-flex;align-items:center}
+.pager a{position:absolute;top:50%;width:24px;height:28px;margin-top:-14px;display:flex;align-items:center;justify-content:center;font:400 15px/1 'Montserrat',sans-serif;color:#717684;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s var(--ease,ease),transform .25s var(--ease,ease),color .2s var(--ease,ease)}
+.pager .pg-prev{right:100%;transform:translateX(4px)}
+.pager .pg-next{left:100%;transform:translateX(-4px)}
+.pager:hover a,.pager:focus-within a{opacity:1;pointer-events:auto;transform:none}
+.pager .pg-prev:hover{transform:translateX(-3px);color:#121210}
+.pager .pg-next:hover{transform:translateX(3px);color:#121210}
+.pager a:focus-visible{outline:2px solid #121210;outline-offset:1px;border-radius:2px}
+@media (hover:none){.pager a{display:none}}
+@media (prefers-reduced-motion:reduce){.pager a{transition:opacity .2s}}
