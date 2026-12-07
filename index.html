@@ -60,6 +60,16 @@
   .wt::after{content:'→';display:inline-block;margin-left:8px;opacity:0;transform:translateX(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease)}
   .wt:hover{text-decoration-color:currentColor}
   .wt:hover::after{opacity:1;transform:translateX(0)}
+  .wrow.wsoon .wt{color:#5f5f58;text-decoration:none;cursor:default}
+  .wrow.wsoon .wt::after{content:'Coming soon';margin-left:12px;font:400 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#9a9ca3;vertical-align:.2em}
+  .wsoon .wt b{font:400 20px/1.25 'Merriweather',Georgia,serif;color:#717684;display:block;margin:0 0 4px}
+  .wsoon .wimg:hover,.wrow.wsoon:has(.wt:hover) .wimg{transform:none;box-shadow:0 1px 19.4px #0000001f}
+  .wsoon .wshot{position:relative;width:fit-content;max-width:100%;margin-top:18px}
+  .wsoon .wshot .wimg{margin-top:0}
+  .wsoon .wshot .wover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:4px;background:#00000080;font:500 clamp(26px,5vw,40px)/1.25 'Merriweather',Georgia,serif;color:#fff;opacity:0;transition:opacity .3s var(--ease);pointer-events:none}
+  .wsoon .wshot:hover .wover{opacity:1}
+  .wsoon .wbadge{display:none;position:absolute;top:12px;left:12px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#fbfbf9;background:#121210;border-radius:2px;padding:6px 8px;pointer-events:none}
+  @media (hover:none){.wsoon .wover{display:none}.wsoon .wbadge{display:block}}
   .wmeta{font:400 13px/1.4 'IBM Plex Mono',monospace;color:#717684;margin:4px 0 0}
   .wout{font:400 16px/1.5 'Montserrat',sans-serif;color:#5f5f58;margin:8px 0 0;max-width:800px}
   .wimg{display:block;width:800px;max-width:100%;height:auto;margin-top:18px;border-radius:4px;box-shadow:0 1px 19.4px #0000001f;transform-origin:left center;transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
@@ -178,6 +188,12 @@
       <p class="wmeta">HoneyBook · End-to-end product design · 2023</p>
       <p class="wout">By the end of rollout, 10K companies had created custom fields; 15% of active companies use them.</p>
       <a href="custom-fields/" class="wlink"><picture><source srcset="assets/home/fields-card.webp?v=20261119" type="image/webp"><img class="wimg" src="assets/home/fields-card.jpg?v=20261119" width="1600" height="1126" loading="lazy" decoding="async" alt="HoneyBook Manage contact fields modal over company settings, listing locked default fields and a custom Birthday date field"></picture></a>
+    </div>
+    <div class="wrow wsoon">
+      <h2><span class="wt"><b>Coming soon:</b>Simplified file editor</span></h2>
+      <p class="wmeta">HoneyBook · End-to-end product design · 2025–2026</p>
+      <p class="wout">A feature with mixed results. The revamp improved the metrics for some user types, but hurt others.</p>
+      <div class="wshot"><picture><source srcset="assets/home/editor-card.webp?v=20261207" type="image/webp"><img class="wimg" src="assets/home/editor-card.jpg?v=20261207" width="1600" height="1126" loading="lazy" decoding="async" alt="HoneyBook invoice editor with three floating panels for invoice details, payment schedule and payment settings, each with an edit button"></picture><span class="wover" aria-hidden="true">Coming soon</span><span class="wbadge" aria-hidden="true">Coming soon</span></div>
     </div>
   </section>
 
