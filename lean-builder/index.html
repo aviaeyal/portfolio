@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplified File Builder · Avia Eyal</title>
+<meta name="description" content="A simpler editor got more new users to send their first invoice, and fewer of them to come back. A flat A/B test about designing for the first file, a case study at HoneyBook.">
+<link rel="canonical" href="https://aviaeyal.com/lean-builder/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Avia Eyal">
+<meta property="og:title" content="Simplified File Builder · Avia Eyal">
+<meta property="og:description" content="A simpler editor got more new users to send their first invoice, and fewer of them to come back. A flat A/B test about designing for the first file, a case study at HoneyBook.">
+<meta property="og:url" content="https://aviaeyal.com/lean-builder/">
+<meta property="og:image" content="https://aviaeyal.com/assets/home/editor-card.jpg">
+<meta property="og:image:alt" content="HoneyBook invoice editor with three floating panels for invoice details, payment schedule and payment settings.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="../support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,401&display=swap" rel="stylesheet">
+<link href="../assets/tldr.css?v=20261215" rel="stylesheet">
+<link href="../assets/case.css?v=20261216b" rel="stylesheet">
+<style>
+  html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
+  body{margin:0;background:#fbfbf9;color:#121210;font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:#12121012}
+  a{color:inherit}
+  .backlink .nm{transition:color .2s var(--ease)}
+  .backlink:hover .nm{color:#000}
+  .caserow a{display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .2s var(--ease)}
+  .caserow .prev:hover{transform:translateX(-12px)}
+  .caserow .next:hover{transform:translateX(12px)}
+  .caserow .nx{transition:color .2s var(--ease)}
+  .caserow a:hover .nx{color:#000}
+  @media (max-width:520px){.caserow .nx{font-size:19px}}
+  .navlink{padding:15px 0;transition:color .2s var(--ease)}
+  @media (max-width:400px){.topnav{padding:0 20px!important}.navlinks{gap:20px!important}}
+  .navlink:hover{color:#121210}
+  .ilink{text-decoration:none;border-bottom:1px solid #12121033;padding-bottom:1px;transition:border-color .2s var(--ease)}
+  .ilink:hover{border-bottom-color:#121210}
+  .body{font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0 0 18px}
+  .body:last-child{margin-bottom:0}
+  .body em{font-style:italic;color:#1a1a17}
+  .label{font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#717684;margin:0 0 22px}
+  .cap{font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 0}
+  .fig{width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px;background:#fff;margin-top:28px}
+  .fig img,.fig picture{width:100%;height:auto;display:block}
+  .fig .in{margin:0 auto;padding:24px 20px}
+  .fig .in picture+picture{margin-top:16px}
+  .figbar{display:block;padding:11px 16px;font:500 11.5px/1.5 'IBM Plex Mono',monospace;letter-spacing:.08em;background:#121210;color:#fbfbf9;text-transform:uppercase}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px 40px;border-top:1px solid #14141216;margin-top:30px;padding-top:26px}
+  .stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(4,1fr)}
+  @media (max-width:520px){.stats:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,1fr)}}
+  .stats .n{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em}
+  .stats .d{font:400 13px/1.4 'General Sans',sans-serif;color:#8a8a82}
+  .tbl{border-top:1px solid #14141216;margin:8px 0 28px}
+  .tbl .r{display:grid;gap:20px;padding:14px 0;border-bottom:1px solid #14141212}
+  .tbl.c2 .r{grid-template-columns:1fr 2.6fr}
+  .tbl.c3 .r{grid-template-columns:1fr 1fr 1.4fr}
+  .tbl .r.h span{font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;text-transform:uppercase}
+  .tbl .r span{font:400 15px/1.45 'General Sans',sans-serif;color:#5f5f58}
+  .tbl .r span:first-child{font-weight:500;color:#1a1a17}
+  .tbl .r span:nth-child(3){color:#8a8a82}
+  @media (max-width:520px){.tbl.c3 .r{grid-template-columns:1fr 1fr}.tbl.c3 .r span:nth-child(3){grid-column:1/-1;margin-top:-10px}.tbl.c3 .h span:nth-child(3){display:none}}
+  .zoom{cursor:zoom-in}
+  .zoom:focus-visible{outline:2px solid #121210;outline-offset:2px}
+  .lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:#121210f2;padding:4vh 6vw}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:min(860px,92vh);object-fit:contain;border-radius:8px}
+  .lb-btn{position:absolute;background:#fbfbf91a;border:1px solid #fbfbf94d;color:#fbfbf9;width:46px;height:46px;border-radius:50%;font:400 23.5px/1 'General Sans',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s var(--ease)}
+  .lb-btn:hover{background:#fbfbf933}
+  .lb-btn:focus-visible{outline:2px solid #fbfbf9;outline-offset:2px}
+  .lb-close{top:18px;right:18px;font-size:18px}
+  .lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+  .lb-next{right:20px;top:50%;transform:translateY(-50%)}
+  .lb-count{position:absolute;bottom:20px;left:0;right:0;text-align:center;font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#fbfbf9b3}
+  @media (max-width:640px){.lb{padding:8vh 2vw}.lb-prev{left:8px}.lb-next{right:8px}}
+  @media (prefers-reduced-motion:no-preference){
+    header{animation:reveal .6s var(--ease) both}
+    .lb.open{animation:lbfade .2s var(--ease)}
+  }
+  @keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes lbfade{from{opacity:0}to{opacity:1}}
+  .rolegrid{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:20px 32px}
+  .rolegrid span:last-child{white-space:nowrap}
+  @media (max-width:520px){.rolegrid{grid-template-columns:repeat(2,1fr);gap:22px 20px}.rolegrid span:last-child{white-space:normal}}
+  html.rv-on [data-rv]{opacity:0;filter:blur(2px);translate:0 20px;transition:opacity .9s var(--ease),filter 1.3s var(--ease),translate 1.3s var(--ease);transition-delay:var(--rv-d,0s)}
+  html.rv-on [data-rv=in]{opacity:1;filter:blur(0);translate:0 0}
+  /* Lean builder: figures and their captions sit in the 700px text column, as in the Figma layout. */
+  section > div > .fig, section > div > p.cap{max-width:700px;margin-left:max(0px,calc((100% - 700px) / 2))!important;margin-right:auto!important}
+  .fig .crop{overflow:hidden}
+  .fig .crop picture,.fig .crop img{width:100%;height:100%;object-fit:cover;object-position:top left}
+  .lb-hero{max-width:800px;overflow:hidden;border:1px solid #e8e8e8;border-radius:8px}
+  .lb-hero img{display:block;width:100%;height:auto}
+</style>
+</helmet>
+<div>
+
+  <nav class="topnav" style="position:sticky;top:0;z-index:50;background:#fbfbf9f2;backdrop-filter:blur(8px);border-bottom:1px solid #14141216;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 34px;height:60px">
+    <a href="../" style="font:600 16px/1 'Merriweather',Georgia,serif;letter-spacing:-.01em;text-decoration:none;color:#121210">Avia Eyal</a>
+    <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'General Sans',sans-serif;color:#5f5f58">
+      <a href="../" class="navlink" style="text-decoration:none;color:#121210">Work</a>
+      <a href="../#about" class="navlink" style="text-decoration:none">About</a>
+      <a href="../#contact" class="navlink" style="text-decoration:none">Contact</a>
+    </div>
+  </nav>
+
+  <div style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:28px;display:flex;align-items:center;justify-content:space-between">
+    <a class="backlink" href="../" style="font:400 14px/1 'General Sans',sans-serif;color:#8a8a82;text-decoration:none">← <span class="nm" style="color:#5f5f58">Avia Eyal</span></a>
+    <span class="pager" style="font:500 12.5px/1 'IBM Plex Mono',monospace;color:#717684"><a class="pg-prev" href="../custom-fields/" aria-label="Previous case: Custom Fields">←</a><span>04 / 04</span><a class="pg-next" href="../client-portal/" aria-label="Next case: Client Portal">→</a></span>
+  </div>
+
+  <header style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:60px;padding-bottom:44px">
+    <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#8a8a82;margin:0 0 12px">HONEYBOOK · FILES · 2025–2026</p>
+    <p style="font:italic 400 14px/26px 'General Sans',sans-serif;color:#525660;max-width:540px;margin:0 0 22px">HoneyBook is all-in-one software that independent service businesses use to manage clients, contracts and payments</p>
+    <h1 style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,60px);line-height:1;letter-spacing:-.06em;margin:0 0 24px">Simplified File Builder</h1>
+    <p style="font:400 21px/1.4 'General Sans',sans-serif;color:#454540;max-width:540px;margin:0">A simpler editor got more new users to send their first invoice, and fewer of them to come back. A flat A/B test that taught me about designing for the first file.</p>
+  </header>
+
+  <div style="max-width:900px;margin:0 auto;padding:0 28px">
+    <div class="zoom lb-hero"><picture><source srcset="../assets/lean-builder/hero.webp?v=20261217" type="image/webp"><img src="../assets/lean-builder/hero.jpg?v=20261217" fetchpriority="high" decoding="async" width="1600" height="1126" alt="The lean invoice editor: GP Photography's invoice edited directly on the page, with Bill to, invoice number, dates, a Social Media Management service line, subtotal and tax, and three settings cards on the side: Invoice details, Payment schedule and Payment settings"></picture></div>
+    <p class="cap">The lean invoice editor: you edit the invoice directly on the page, and the few settings that don’t appear on it sit in a short panel on the side.</p>
+  </div>
+
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
+    <div class="rolegrid" style="padding:52px 0 40px;display:grid;gap:20px">
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">End-to-end product design</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">PM · eng · UXR · data</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Nov 2025 – Jul 2026</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Discovery → Ship</span></div>
+    </div>
+    <div class="tldr">
+      <h2 class="tldr-h">TL;DR</h2>
+      <div class="tldr-ba">
+        <div class="tldr-card tldr-before">
+          <div class="tldr-shot zoom"><picture><source srcset="../assets/lean-builder/builder-before.webp" type="image/webp"><img src="../assets/lean-builder/builder-before.jpg" loading="lazy" decoding="async" width="1600" height="1425" alt="The old Smart File builder: an invoice inside a multi-page file, with a theme header, a Next button and a settings panel full of options"></picture></div>
+          <div class="tldr-cap"><p class="tldr-k">Before · The challenge</p><p class="tldr-t">New users had to learn a multi-page builder just to send an invoice. Smart Files activated 10–15% lower than the legacy files they replaced.</p></div>
+        </div>
+        <img class="tldr-arrow" src="../assets/client-portal/icon-right.svg" width="22" height="22" alt="">
+        <div class="tldr-card tldr-after">
+          <div class="tldr-shot zoom"><picture><source srcset="../assets/lean-builder/lean-invoice-tldr.webp" type="image/webp"><img src="../assets/lean-builder/lean-invoice-tldr.jpg" loading="lazy" decoding="async" width="1600" height="1830" alt="The lean invoice editor: the invoice edited on the page, with Invoice details, Payment schedule and Payment settings in a short side panel"></picture></div>
+          <div class="tldr-cap"><p class="tldr-k">After · What I did</p><p class="tldr-t">I concept-tested three editing models, then designed a lean editor for invoices, contracts and proposals, shipped in two A/B tests.</p></div>
+        </div>
+      </div>
+      <div class="tldr-res">
+        <div class="tldr-metric"><img src="../assets/client-portal/icon-trend.svg" width="22" height="22" alt=""><span class="tldr-n">+39%</span></div>
+        <p>more people sent the first file they created, but 47% fewer sent a later one. Sends and activation stayed flat, and the test closed with a clear lesson about what to measure.</p>
+      </div>
+    </div>
+
+    <div style="padding:52px 0">
+      <p class="label">Context</p>
+      <p class="body">HoneyBook’s Smart Files are a flexible document builder: one file can combine an invoice, a contract, a questionnaire and a payment page, laid out across pages and blocks. That flexibility works for established businesses with their own templates. For someone in the first days of a free trial who just wants to bill a client, it got in the way.</p>
+      <p class="body">Smart Files activated 10–15% lower than the legacy files they replaced, and in usability tests 6 of 8 users failed or struggled with basic tasks like renaming, saving and sending. Three problems kept coming up:</p>
+      <div class="body"><ul>
+        <li>Too many ways to start a file, and a heavy “create new” modal before anything else.</li>
+        <li>A multi-page builder with blocks and nested settings, even for a one-page invoice.</li>
+        <li>Settings that don’t show on the invoice itself, like sales tax, were hard to find.</li>
+      </ul></div>
+      <div class="fig zoom"><span class="figbar">Old design</span><div class="crop" style="aspect-ratio:679/392"><picture><source srcset="../assets/lean-builder/smart-file-builder-before.webp" type="image/webp"><img src="../assets/lean-builder/smart-file-builder-before.jpg" loading="lazy" width="1600" height="925" alt="Before: a new invoice opened in the full Smart File builder, with a page navigator, a theme editor and a Next button between pages"></picture></div></div>
+      <p class="cap">BEFORE: creating an invoice opened the full Smart File builder, with pages, a theme editor and a Next button between pages.</p>
+      <div class="fig zoom" style="margin-top:36px"><span class="figbar">New design</span><div class="crop" style="aspect-ratio:679/392"><picture><source srcset="../assets/lean-builder/lean-invoice-after.webp" type="image/webp"><img src="../assets/lean-builder/lean-invoice-after.jpg" loading="lazy" width="1600" height="1830" alt="After: a new invoice opened in the minimal editor, with only the invoice and its settings cards"></picture></div></div>
+      <p class="cap">AFTER: creating an invoice opened a minimal editor, with editing tools only for the invoice itself.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Data &amp; insights</p>
+      <p class="body">What new users came to do was simple. That made the bet look safe: build an editor for the one file most people send first.</p>
+      <div class="stats">
+        <div><span class="n">70%</span><span class="d">of new trial users join to send an invoice or a contract</span></div>
+        <div><span class="n">80%</span><span class="d">of Smart Files sent by trial users are a single page</span></div>
+        <div><span class="n">70%</span><span class="d">contain a single action, like one invoice</span></div>
+      </div>
+      <p class="body" style="margin-top:30px">We also wrote down the main risk: HoneyBook is a premium product. If a simpler editor couldn’t produce something that impressed a client, it might fix usability and still make the product feel less worth paying for.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Research</p>
+      <p class="body">Before designing the editor, I wanted to know which kind of editing people expected. I prototyped three ways to create the same invoice and asked 19 participants to do three tasks in each: add a service, add 8.75% sales tax, and accept credit cards only.</p>
+      <div class="body"><ul>
+        <li>Inline: edit directly on the invoice, with off-page settings in a side panel.</li>
+        <li>Form: fill in every field top to bottom, without seeing the final invoice.</li>
+        <li>Wizard: a multi-step flow, drilling into settings from a menu with a preview alongside. It was a recent experiment that wasn’t performing well, so it served as the baseline.</li>
+      </ul></div>
+      <div class="fig zoom"><span class="figbar">Concept test</span><picture><source srcset="../assets/lean-builder/concept-test-three-builders.webp" type="image/webp"><img src="../assets/lean-builder/concept-test-three-builders.jpg" loading="lazy" width="1600" height="675" alt="The three concepts side by side, labelled Inline, Form and Wizard (baseline), each showing the same invoice"></picture></div>
+      <p class="cap">The three concepts we tested, inline, form and wizard, each with the same three tasks.</p>
+      <p class="body" style="margin-top:28px">Sales tax was the hardest task in every version. People looked for it next to the tax line under the subtotal, which is where the inline concept put it.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(24.5px,3.5vw,33px);line-height:1.28;letter-spacing:-.015em;color:#1a1a17;margin:0;max-width:634px">7 of 14 participants preferred editing directly on the invoice. 9 of 14 ranked the wizard last.</p>
+      <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;margin:22px 0 0">CONCEPT TEST · NOV 2025</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">The problem space</p>
+      <p class="body">Choosing inline was the easy part. The harder question was how a second, simpler editor could live next to the full builder. The PM and I wrote the ground rules together:</p>
+      <div class="body"><ul>
+        <li>Default to simple: pick the best option instead of asking.</li>
+        <li>Canvas first: settings live on the page, not in hidden menus.</li>
+        <li>Guide, don’t gate: anyone who needs more can convert to the full builder and keep everything they entered.</li>
+        <li>Look like a file editor, not a builder: fixed layouts over free-form ones.</li>
+      </ul></div>
+      <p class="body">Lean opened only for files it could handle: a blank invoice or contract, or a template with a single action. Everything else opened in the full builder. Converting was one-way, so the switch asked first.</p>
+      <div class="fig zoom"><span class="figbar">Advanced editing</span><picture><source srcset="../assets/lean-builder/switch-to-advanced-editing.webp" type="image/webp"><img src="../assets/lean-builder/switch-to-advanced-editing.jpg" loading="lazy" width="1600" height="1006" alt="The lean editor dimmed behind a Switch to advanced editing dialog, which explains what the full builder unlocks, says the switch can’t be undone, and offers Cancel and Switch"></picture></div>
+      <p class="cap">The way out: switching to advanced editing keeps the content, explains what it unlocks, and warns that it can’t be undone.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Interface</p>
+      <p class="body">Inside the editor, one rule kept it simple: each action lives in exactly one place. If the client will see it, you edit it on the invoice: services, prices, tax and discounts. Invoice details, payment settings and design sit in the side panel. Nothing appears in both.<br>Most of the work after that was small calls.</p>
+      <div class="fig zoom"><span class="figbar">Lean invoice</span><div class="crop" style="aspect-ratio:678/239"><picture><source srcset="../assets/lean-builder/canvas-vs-settings.webp" type="image/webp"><img src="../assets/lean-builder/canvas-vs-settings.jpg" loading="lazy" width="1600" height="615" alt="The four side-panel settings cards shown closed and open on a teal board: invoice details, payment schedule for one-time and recurring invoices, payment settings and design"></picture></div></div>
+      <p class="cap">The four settings cards, closed and open: invoice details, payment schedule (one-time and recurring), payment settings and design.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Iterations</p>
+      <p class="body">We released in stages, as A/B tests for new trial users:</p>
+      <div class="body"><ul>
+        <li>December 2025: lean invoices.</li>
+        <li>Late December 2025: lean contracts, on the same rules.</li>
+        <li>January–February 2026: lean proposals, which combine an invoice, a contract and a payment page.</li>
+        <li>Late March 2026: version 2, with a company info block for branding, better templates, and fixes for people who found the first version “too lean.”</li>
+      </ul></div>
+      <div class="fig zoom"><span class="figbar">Lean contract</span><div class="crop" style="aspect-ratio:678/426"><picture><source srcset="../assets/lean-builder/lean-contract-editor.webp" type="image/webp"><img src="../assets/lean-builder/lean-contract-editor.jpg" loading="lazy" width="1600" height="1563" alt="The lean contract editor: a Brand Design Agreement edited on the page, with a text toolbar, smart fields and signature blocks"></picture></div></div>
+      <p class="cap">The lean contract editor: text, smart fields and signatures are all edited on the page.</p>
+      <div class="fig zoom" style="margin-top:36px"><span class="figbar">Lean proposal</span><div class="crop" style="aspect-ratio:678/604"><picture><source srcset="../assets/lean-builder/lean-proposal.webp" type="image/webp"><img src="../assets/lean-builder/lean-proposal.jpg" loading="lazy" width="1600" height="2758" alt="A new proposal in the lean editor: company info, an invoice, a contract and a payment plan stacked in one scrollable file, with the settings cards on the side"></picture></div></div>
+      <p class="cap">A proposal in the lean editor: invoice, contract and payment stacked as one scrollable file.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Outcome</p>
+      <p class="body">The second test ran for seven and a half weeks with about 5,800 new trial users in each group. Every top-line metric came out flat:</p>
+      <div class="stats">
+        <div><span class="n">14.0%</span><span class="d">sent a file within 14 days, vs 13.9% in control</span></div>
+        <div><span class="n">2.30%</span><span class="d">activated within 30 days, vs 2.49% in control</span></div>
+      </div>
+      <p class="body" style="margin-top:30px">In May 2026 the test closed to new users. In July the decision was recorded: new trial users no longer get lean, and people who already have it keep it.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(24.5px,3.5vw,33px);line-height:1.28;letter-spacing:-.015em;color:#1a1a17;margin:0;max-width:605px">The flat result was two effects cancelling out: lean made the first file easier, and it removed the trial and error that unsure users needed.</p>
+      <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;margin:22px 0 0">WHY IT WAS FLAT · ANALYSIS, APR 2026</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">What the data hid</p>
+      <p class="body">With lean, people sent sooner and on their first try. 70% of senders sent the first file they created, compared with 47% in control, after 25 hours on average instead of 44. But fewer kept going: only 37% of lean-only users made a second file, compared with 50% in control, and people who reach later files are the ones most likely to convert.</p>
+      <div class="stats">
+        <div><span class="n">+39%</span><span class="d">sent on the first file they created (193 vs 139)</span></div>
+        <div><span class="n">−47%</span><span class="d">sent on a later file (83 vs 156)</span></div>
+        <div><span class="n">25h</span><span class="d">average from first file to first send, vs 44h in control</span></div>
+      </div>
+      <p class="body" style="margin-top:30px">The average also hid opposite results by business type. Marketing agencies and consultants, whose files are simple, sent more with lean. Event planners, interior designers and web designers, who rely on questionnaires and multi-part files that lean couldn’t make, sent less. Only the consultants’ gain was statistically significant; the other segments were smaller and directional.</p>
+      <p class="body">A separate study found one more gap: 11 of 16 participants expected a “proposal” to be a written pitch, not an invoice and contract bundled together.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">What I learned</p>
+      <p class="body">When early results showed no lift, a proper analysis was needed before we moved on.<br>I came up with two possible explanations: switching between two editors disoriented people, and using only the simpler editor made HoneyBook look less capable. The data supported the first: people who started in lean and later moved to the full builder sent less than anyone else. The second was never tested. The test closed before that research could run, and the team moved on to other priorities.</p>
+      <p class="body">What I’d take into the next project: measure each step of a flow, not only whether people reach the end. A faster first send was not enough to judge success in a product people learn by trial and error. How many files people went on to make might have been a better signal.<br>I also learned that the optimal file editor is not the same for everyone. Some people wanted speed, others wanted the file to look like their brand. Sometimes choosing one approach does not serve everyone.</p>
+    </div>
+  </section>
+
+  <nav class="sidenav" aria-label="Previous and next case study">
+    <a class="sn-prev" href="../custom-fields/"><span class="sn-arrow" aria-hidden="true">←</span><span class="sn-label">Previous project</span><span class="sn-title">Custom Fields</span></a>
+    <a class="sn-next" href="../client-portal/"><span class="sn-arrow" aria-hidden="true">→</span><span class="sn-label">Next project</span><span class="sn-title">Client Portal</span></a>
+  </nav>
+
+  <nav class="caserow" aria-label="Case study navigation" style="border-top:1px solid #14141212">
+    <div style="max-width:900px;margin:0 auto;padding:34px 28px;display:flex;justify-content:space-between;gap:24px">
+      <a class="prev" href="../custom-fields/" style="align-items:flex-start;text-align:left">
+        <span class="nx" style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:22px;letter-spacing:-.01em;color:#1a1a17">← Custom Fields</span>
+      </a>
+      <a class="next" href="../client-portal/" style="align-items:flex-end;text-align:right">
+        <span class="nx" style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:22px;letter-spacing:-.01em;color:#1a1a17">Client Portal →</span>
+      </a>
+    </div>
+  </nav>
+
+  <footer style="max-width:900px;margin:0 auto;padding:0 28px;padding-top:26px;padding-bottom:60px;border-top:1px solid #14141212;display:flex;flex-direction:column;align-items:center;gap:18px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;font:400 15px/1.4 'General Sans',sans-serif;color:#5f5f58">
+      <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="ilink">LinkedIn</a>
+      <a href="../avia-eyal-cv.pdf?v=20261129" target="_blank" rel="noopener" class="ilink">Resume</a>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#717684">
+      <span>© Avia Eyal 2026 | Tel Aviv</span>
+      <span>Designed and built by me with Claude Code</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script>
+/* Side case nav: hide it once the bottom case row is on screen, so the links don't appear twice. */
+(function () {
+  var queued = false;
+  function update() {
+    queued = false;
+    var off = false;
+    document.querySelectorAll('.caserow').forEach(function (row) {
+      var r = row.getBoundingClientRect();
+      if (r.height && r.top < window.innerHeight) off = true;
+    });
+    document.querySelectorAll('.sidenav').forEach(function (n) { n.classList.toggle('off', off); });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  queue();
+})();
+</script>
+<script>
+(function () {
+  var SEL = '.zoom';
+  var lb, lbImg, lbCount, items = [], idx = 0, lastFocus = null;
+  function collect() {
+    items = Array.prototype.map.call(document.querySelectorAll(SEL), function (el) {
+      var im = el.querySelector('img.on') || el.querySelector('img');
+      return { src: (im && (im.currentSrc || im.getAttribute('src'))) || '', alt: (im && im.getAttribute('alt')) || 'Image' };
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function build() {
+    lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.setAttribute('aria-label', 'Image viewer');
+    lb.innerHTML =
+      '<button type="button" class="lb-btn lb-close" aria-label="Close viewer">✕</button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Previous image">‹</button>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Next image">›</button>' +
+      '<div class="lb-count" aria-hidden="true"></div>';
+    lbImg = document.createElement('img');
+    lbImg.alt = '';
+    lb.appendChild(lbImg);
+    document.body.appendChild(lb);
+    lbCount = lb.querySelector('.lb-count');
+    lb.querySelector('.lb-close').addEventListener('click', close);
+    lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+    lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  }
+  function show() {
+    var it = items[idx];
+    lbImg.setAttribute('src', it.src);
+    lbImg.setAttribute('alt', it.alt);
+    lbCount.textContent = pad(idx + 1) + ' / ' + pad(items.length);
+  }
+  function open(i) {
+    collect();
+    if (!items.length) return;
+    if (!lb) build();
+    idx = i; lastFocus = document.activeElement;
+    show();
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lb.querySelector('.lb-close').focus();
+    document.addEventListener('keydown', onKey);
+  }
+  function close() {
+    if (!lb) return;
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKey);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function go(d) { idx = (idx + d + items.length) % items.length; show(); }
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
+  }
+  function tileIndex(el) {
+    var all = document.querySelectorAll(SEL);
+    for (var i = 0; i < all.length; i++) if (all[i] === el) return i;
+    return 0;
+  }
+  function enhance() {
+    Array.prototype.forEach.call(document.querySelectorAll(SEL), function (el) {
+      if (el.dataset.lbReady) return;
+      el.dataset.lbReady = '1';
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      var im = el.querySelector('img.on') || el.querySelector('img');
+      el.setAttribute('aria-label', 'Enlarge image' + (im && im.alt ? ': ' + im.alt : ''));
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest(SEL);
+    if (el) { e.preventDefault(); open(tileIndex(el)); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+    var el = e.target.closest && e.target.closest(SEL);
+    if (el) { e.preventDefault(); open(tileIndex(el)); }
+  });
+  function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
+  ready(function () {
+    enhance();
+    var obs = new MutationObserver(enhance);
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { obs.disconnect(); }, 4000);
+  });
+})();
+</script>
+<script>
+/* Scroll reveal: invisible, then blurred, then sharp. Off for reduced motion and without JS. */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('rv-on');
+  var SEL='section>div>*';
+  var io=new IntersectionObserver(function(entries){
+    var i=0;
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.style.setProperty('--rv-d',Math.min(i++,6)*0.08+'s');
+      e.target.setAttribute('data-rv','in');
+      io.unobserve(e.target);
+    });
+  },{rootMargin:'0px 0px -8% 0px'});
+  var seen=new WeakSet();
+  function scan(){
+    /* Only tag nodes the x-dc renderer produced (data-dc-tpl), never the source markup it copies. */
+    document.querySelectorAll(SEL).forEach(function(el){
+      if(seen.has(el)||!el.hasAttribute('data-dc-tpl'))return;
+      seen.add(el);
+      el.setAttribute('data-rv','');
+      io.observe(el);
+    });
+  }
+  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+  scan();
+})();
+</script>
+</body>
+</html>
