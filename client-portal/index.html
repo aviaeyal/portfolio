@@ -29,6 +29,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,401&display=swap" rel="stylesheet">
 <link href="../assets/tldr.css?v=20261215" rel="stylesheet">
 <link href="../assets/case.css?v=20261216b" rel="stylesheet">
+<link href="../assets/story.css?v=20261216" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
   body{margin:0;background:#fbfbf9;color:#121210;font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -136,7 +137,7 @@
 
   <div style="max-width:900px;margin:0 auto;padding:0 28px">
     <div style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:10px"><picture style="width:100%;display:block"><source srcset="../assets/client-portal/portal-hero.webp" type="image/webp"><img src="../assets/client-portal/portal-hero.jpg" fetchpriority="high" decoding="async" width="2000" height="1310" alt="The redesigned HoneyBook client portal in a member's own brand: sidebar navigation with Overview, Activity and Tasks, a full-width cover photo, project details, a messages panel, tasks and active files, with the Customize portal panel open over it showing controls for background and highlight color, font, sidebar color, button text color and corner radius" style="width:100%;height:auto;display:block"></picture></div>
-    <p class="cap">The redesigned portal, with the customization panel members use to theme it: sidebar navigation, project details, messages, tasks, and files, all carrying the member's own brand.</p>
+    <p class="cap">The shipped portal in a member's brand, with the customization panel members use to theme it.</p>
   </div>
 
   <section style="max-width:900px;margin:0 auto;padding:0 28px">
@@ -145,6 +146,15 @@
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">PM · engineering · research</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">2025</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Discovery → ship</span></div>
+    </div>
+    <div class="mypart">
+      <span>MY PART</span>
+      <ul>
+        <li>Mapped what members and their clients each need from the portal</li>
+        <li>Ran a concept test with 16 members, with our UX researcher</li>
+        <li>Scoped the MVP, and cut two features that won the test</li>
+        <li>Designed the portal, its branding model and design settings, and a new login page</li>
+      </ul>
     </div>
   </section>
 
@@ -159,22 +169,31 @@
         <img class="tldr-arrow" src="../assets/client-portal/icon-right.svg" width="22" height="22" alt="">
         <div class="tldr-card tldr-after">
           <div class="tldr-shot zoom"><picture><source srcset="../assets/client-portal/portal-after-tldr.webp" type="image/webp"><img src="../assets/client-portal/portal-after-tldr.jpg" loading="lazy" decoding="async" width="1600" height="994" alt="The redesigned portal in a caterer's brand: a peach sidebar with Overview, Activity, Tasks, Files, Payments and Notes, a cover photo of tacos over the Rehearsal Dinner project, a project details card and a messages panel"></picture></div>
-          <div class="tldr-cap"><p class="tldr-k">After · What I did</p><p class="tldr-t">I redesigned the client experience and concept-tested it with 16 members. Scoped an MVP and shipped side navigation, an overview page and member-set branding.</p></div>
+          <div class="tldr-cap"><p class="tldr-k">After · What I did</p><p class="tldr-t">Side navigation, an overview page and member-set branding, each tested with 16 members first. Branding runs on three colors, with text contrast handled by the system.</p></div>
         </div>
       </div>
       <div class="tldr-res">
         <div class="tldr-metric"><img src="../assets/client-portal/icon-trend.svg" width="22" height="22" alt=""><span class="tldr-n">22.6%</span></div>
-        <p>of clients now log in, up from 10%. Portal sharing and branding adoption both beat their targets.</p>
+        <p>of clients logged in during the 30 days after release, against 10% who had ever logged in before. Portal sharing and branding adoption both beat their targets.</p>
       </div>
     </div>
+
+    <nav class="keydec" aria-label="Key decisions">
+      <p>KEY DECISIONS</p>
+      <ol>
+        <li><a href="#d1"><span class="kn">01 · THEMING</span><span class="kt">Three brand colors, not every color</span><span class="kd">Members set the colors; the system keeps the text readable.</span></a></li>
+        <li><a href="#d2"><span class="kn">02 · SCOPE</span><span class="kt">Cut the notifications center, though it won the test</span><span class="kd">Fewer features, each big enough to make a difference.</span></a></li>
+        <li><a href="#d3"><span class="kn">03 · LOGIN</span><span class="kt">Make the link the main way in</span><span class="kd">One hierarchy change. Link logins rose 20% in 60 days.</span></a></li>
+      </ol>
+    </nav>
   </section>
 
   <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div style="padding:52px 0">
       <p class="label">Context</p>
-      <p class="body">The client portal is a hub where clients log in (via link, password, or access code) to reach project activity, smart files, messages, payments, and key details shared by the member. The previous portal fell short of its original promise: a page with no branding, no customization, and no way for a member to make it feel like their own business, and it showed in the numbers, only 10% of clients ever logged into it.</p>
-      <p class="body">Research into what members felt HoneyBook wasn't delivering on kept surfacing the same theme: client experience was the biggest product driver of negative NPS. It was also an area where competitors had invested more than we had, after years of it being deprioritized. Our prediction was that investing in the client portal would reinforce our role as a trusted business partner, providing real, tangible value.</p>
-      <p class="body">Every visual cue in the client portal either builds trust in the business that sent it, or undermines it.</p>
+      <h2 class="hl">Only 10% of clients ever logged into the portal</h2>
+      <p class="body">The client portal is where clients log in (via link, password, or access code) to reach project activity, smart files, messages, payments, and key details shared by the member. The previous portal fell short of that promise: one page with no branding, no customization, and no way for a member to make it feel like their own business.</p>
+      <p class="body">Research into what members felt HoneyBook wasn't delivering on kept surfacing the same theme: client experience was the biggest product driver of negative NPS. It was also an area where competitors had invested more than we had, after years of it being deprioritized.</p>
       <div class="stats">
         <div><span class="n">#2</span><span class="d">driver of negative NPS, after cost</span></div>
         <div><span class="n">3.4/5</span><span class="d">how members rated the current portal</span></div>
@@ -183,56 +202,101 @@
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(24.5px,3.5vw,33px);line-height:1.28;letter-spacing:-.015em;color:#1a1a17;margin:0;max-width:30ch">“The client experience is so important because… if it's not done correctly, it could break the relationship.”</p>
+      <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;margin:22px 0 0">VERBATIM FROM A MEMBER INTERVIEW (DIGITAL MARKETING &amp; SEO)</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">The problem space</p>
-      <p class="body">I started by defining the jobs to be done. The client portal has two sides, the member side and the client side, and they have different requirements and priorities. To make sure I wasn't missing important considerations, I mapped what each of them needs from the portal.</p>
-      <div class="fig zoom" style="margin-top:28px;background:#f2f7fc"><span class="figbar">JOBS TO BE DONE</span><img src="../assets/client-portal/jtbd.png" loading="lazy" width="1320" height="1128" alt="Jobs-to-be-done map in two rows of sticky notes. As a client: access all my information in one place, see all interaction with my vendor, easily access my client portal, schedule a meeting, centralize communication, mark tasks completed, upload files, ask about project details, pay easily, communicate with project participants, receive material in one place. As a vendor: give my client visibility to all their files, communications and payments, communicate with my client, give easy access to all their files, introduce the portal and explain functionality, showcase my brand, send messages in the portal, show a payment summary, let clients schedule a meeting, assign tasks, let clients see and complete tasks, decide whether there is a portal or not, make it accessible on desktop and mobile, show upcoming meetings, share and collaborate on notes, supply resources in one place"></div>
+      <h2 class="hl">One portal, two audiences: the member who sets it up and the client who uses it</h2>
+      <p class="body">The member side and the client side have different requirements and priorities. To make sure I wasn't missing important considerations, I started by mapping what each of them needs from the portal. Every visual cue in the portal either builds trust in the business that sent it, or undermines it.</p>
+      <details class="more col">
+        <summary>The full jobs-to-be-done map</summary>
+        <div class="in"><div class="fig zoom" style="background:#f2f7fc"><img src="../assets/client-portal/jtbd.png" loading="lazy" width="1320" height="1128" alt="Jobs-to-be-done map in two rows of sticky notes. As a client: access all my information in one place, see all interaction with my vendor, easily access my client portal, schedule a meeting, centralize communication, mark tasks completed, upload files, ask about project details, pay easily, communicate with project participants, receive material in one place. As a vendor: give my client visibility to all their files, communications and payments, communicate with my client, give easy access to all their files, introduce the portal and explain functionality, showcase my brand, send messages in the portal, show a payment summary, let clients schedule a meeting, assign tasks, let clients see and complete tasks, decide whether there is a portal or not, make it accessible on desktop and mobile, show upcoming meetings, share and collaborate on notes, supply resources in one place"></div></div>
+      </details>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Research</p>
-      <p class="body">I ran an unmoderated concept test with our UX researcher, with 16 active members, before building anything. It tested five questions:</p>
-      <div class="body"><ul>
-        <li>What are members' views of the current portal?</li>
-        <li>Which navigation framework works best for members: side menu or tabs?</li>
-        <li>Which design for project activity do members prefer: a dedicated page, an overview section, or a notification center?</li>
-        <li>Which items do members want to elevate for their clients' notice in outstanding items?</li>
-        <li>Are the proposed options for customizing the portal's branding sufficient?</li>
-      </ul></div>
-      <div class="fig" style="margin-top:28px"><img src="../assets/client-portal/research.gif" loading="lazy" width="800" height="456" alt="Four slides from the concept test report, cycling: the navigation, viewing-activity, outstanding-items and branding questions, each with the concepts shown to members and a bar chart of how the 16 participants voted"></div>
-      <p class="cap">Slides from the concept test: the concepts members compared, and how they voted.</p>
-      <p class="body" style="margin-top:28px">What came back:</p>
-      <div class="body"><ul>
-        <li>Almost all respondents used the portal for every project. They saw its most important purpose as contracts and payments, then managing client communication and files.</li>
-        <li>Side navigation beat the existing tabs decisively: 14 of 16 preferred it.</li>
-        <li>For surfacing outstanding items, a notifications center beat a dedicated page or an overview section once compared side by side (56% vs. 25% and 19%). Overdue invoices, unread messages, and unsigned contracts each cleared 75%+ endorsement as what belonged there.</li>
-        <li>Branding tested even more decisively: 14 of 16 rated it very important, and every proposed customization option cleared a 75% essential threshold.</li>
-      </ul></div>
+      <h2 class="hl">16 members picked side navigation, a notifications center, and their own brand</h2>
+      <p class="body">I ran an unmoderated concept test with our UX researcher, with 16 active members, before building anything. Almost all of them used the portal for every project, and saw its most important purpose as contracts and payments, then client communication and files.</p>
+      <div class="pairs-h col" aria-hidden="true"><span>WHAT MEMBERS CHOSE</span><span>WHAT IT CHANGED</span></div>
+      <ul class="pairs col">
+        <li><p class="pf" style="margin:0"><b>14 of 16</b>preferred side navigation over the existing tabs.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Shipped</span>Side navigation replaced the tabs.</p></li>
+        <li><p class="pf" style="margin:0"><b>14 of 16</b>rated branding very important. Every proposed customization option cleared a 75% essential threshold.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Shipped, with limits</span>Full branding made the MVP, on a constrained color model. <a href="#d1" class="ilink">Decision 01</a></p></li>
+        <li><p class="pf" style="margin:0"><b>56%</b>picked a notifications center for activity, over a dedicated page (25%) or an overview section (19%).</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Cut from the MVP</span>Heavy dev cost. <a href="#d2" class="ilink">Decision 02</a></p></li>
+        <li><p class="pf" style="margin:0"><b>75%+</b>endorsed overdue invoices, unread messages, and unsigned contracts as outstanding items to surface.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Cut from the MVP</span>Parked with the notifications center. <a href="#d2" class="ilink">Decision 02</a></p></li>
+      </ul>
+      <div class="fig zoom" style="margin-top:32px"><picture><source srcset="../assets/client-portal/test-nav.webp" type="image/webp"><img src="../assets/client-portal/test-nav.jpg" loading="lazy" width="1410" height="694" alt="Concept test slide, Navigation: a side menu concept and a tabs concept side by side, with the vote below: side menu 87.5% (14 participants), tabs 12.5% (2 participants), side menu marked Chosen"></picture></div>
+      <p class="cap">From the concept test report: the two navigation concepts members compared, and the vote.</p>
+      <details class="more col">
+        <summary>All four concept test slides</summary>
+        <div class="in"><div class="fig"><img src="../assets/client-portal/research.gif" loading="lazy" width="800" height="456" alt="Four slides from the concept test report, cycling: the navigation, viewing-activity, outstanding-items and branding questions, each with the concepts shown to members and a bar chart of how the 16 participants voted"></div></div>
+      </details>
+    </div>
+
+    <div id="d1" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 01 · Theming</p>
+      <h2 class="hl">Three brand colors, not every color on the page</h2>
+      <p class="body">Members wanted the portal to look like their business; their clients still had to be able to read it. To keep it scalable, instead of giving members an option to select every color on the page, I limited the selection to three.</p>
+      <dl class="dfacts col">
+        <dt>Members set</dt><dd><b>Page background, sidebar and highlight color.</b> Highlight covers buttons, links, the side nav selection, and accent elements that would come down the road.</dd>
+        <dt>The system sets</dt><dd><b>Sidebar menu text is black or white</b>, picked by an accessibility calculation. Cards keep a white background, and running text isn't customizable.</dd>
+        <dt>Trade-off</dt><dd>Text color was one of the options in the concept test, chosen by 13 of 16 members. Running text stayed fixed, to keep it readable.</dd>
+      </dl>
+      <div class="fig anno zoom"><picture><source srcset="../assets/client-portal/customize-modal.webp" type="image/webp"><img src="../assets/client-portal/customize-modal.jpg" loading="lazy" width="1400" height="903" alt="The Customize portal modal: on the left, Portal styles and Login page tabs, then controls for page background color, highlight color, font, side bar color (with the note: menu text will be adjusted automatically for best visibility), button text color, corner radius and button font; on the right, a live desktop and mobile preview of the portal; Revert to default and Save changes buttons at the bottom"></picture><span class="pin" style="left:33.4%;top:18.8%" aria-hidden="true">1</span><span class="pin" style="left:33.4%;top:23.6%" aria-hidden="true">2</span><span class="pin" style="left:33.4%;top:41.6%" aria-hidden="true">3</span></div>
+      <ol class="anno-key">
+        <li><span aria-hidden="true">1</span><div><b>Page background</b></div></li>
+        <li><span aria-hidden="true">2</span><div><b>Highlight</b>: buttons, links and the side nav selection</div></li>
+        <li><span aria-hidden="true">3</span><div><b>Sidebar</b>: “menu text will be adjusted automatically for best visibility”</div></li>
+      </ol>
+      <div class="strip">
+        <figure><div class="sp"><picture><source srcset="../assets/client-portal/sidebar-1.webp" type="image/webp"><img src="../assets/client-portal/sidebar-1.jpg" loading="lazy" width="238" height="330" alt="Bella Beauty's portal sidebar: dark burgundy, with white menu text and a pink Overview selection"></picture></div><figcaption><b>Makeup artist</b>Dark sidebar, white text</figcaption></figure>
+        <figure><div class="sp"><picture><source srcset="../assets/client-portal/sidebar-2.webp" type="image/webp"><img src="../assets/client-portal/sidebar-2.jpg" loading="lazy" width="238" height="330" alt="Mau Designs' portal sidebar: black, with white menu text and a mint green Overview selection"></picture></div><figcaption><b>Graphic designer</b>Black sidebar, white text</figcaption></figure>
+        <figure><div class="sp"><picture><source srcset="../assets/client-portal/sidebar-3.webp" type="image/webp"><img src="../assets/client-portal/sidebar-3.jpg" loading="lazy" width="238" height="330" alt="Yum-Yum Catering's portal sidebar: light tan, with black menu text and a brown Overview selection"></picture></div><figcaption><b>Caterer</b>Light sidebar, black text</figcaption></figure>
+        <figure><div class="sp"><picture><source srcset="../assets/client-portal/sidebar-4.webp" type="image/webp"><img src="../assets/client-portal/sidebar-4.jpg" loading="lazy" width="238" height="330" alt="Flowers by Jess' portal sidebar: light grey, with black menu text and a dusty pink Overview selection"></picture></div><figcaption><b>Florist</b>Light sidebar, black text</figcaption></figure>
+      </div>
+      <p class="cap">Crops from four members' shipped portals. Members pick the sidebar color; the menu text color follows it automatically.</p>
+    </div>
+
+    <div id="d2" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 02 · Scope</p>
+      <h2 class="hl">Cutting the notifications center, even though it won the test</h2>
+      <p class="body">Not everything the test pointed to made the release. It had to be an MVP, and two of the winning ideas carried heavy dev cost.</p>
+      <dl class="dfacts col">
+        <dt>Cut</dt><dd>The notifications center (56% in the test) and surfacing outstanding items.</dd>
+        <dt>Instead of</dt><dd>Thinning out the whole release to fit everything in.</dd>
+        <dt>Kept</dt><dd><b>Side navigation, the overview page, and full branding</b>, big enough to make a difference.</dd>
+        <dt>Way back in</dt><dd>Both cuts were parked with the same rule: if the need shows up in feedback after release, they come back onto the roadmap.</dd>
+      </dl>
+      <div class="fig zoom"><picture><source srcset="../assets/client-portal/test-outstanding.webp" type="image/webp"><img src="../assets/client-portal/test-outstanding.jpg" loading="lazy" width="1484" height="660" alt="Concept test slide, Outstanding items: a bar chart of what members wanted surfaced (due or overdue invoices 87.5%, unread messages 81.3%, contracts to be signed 75%, upcoming meetings 56.3%, other pending file actions 31 to 44%, new notes 12.5%), next to the outstanding-items concept on the overview page, labelled Scoped out"></picture></div>
+      <p class="cap">The outstanding-items concept and what members wanted in it, as it appeared in the test report, marked “Scoped out”.</p>
+    </div>
+
+    <div id="d3" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 03 · Login</p>
+      <h2 class="hl">Making the link the main way in</h2>
+      <p class="body">The new login page pushes the client toward an easier and faster (but still secure) link login instead of a password, by something as simple as changing the hierarchy.</p>
+      <div class="vs">
+        <figure><div class="fig zoom" style="background:#f4eae0"><span class="figbar">OLD DESIGN</span><picture><source srcset="../assets/client-portal/login-before.webp" type="image/webp"><img src="../assets/client-portal/login-before.jpg" loading="lazy" width="566" height="756" alt="The old client login: company name, email and password fields with a Log in button, Forgot password link, then an Or divider and a small Email me a link button at the bottom"></picture></div><figcaption><b>BEFORE</b>Email and password first. The link was a secondary button at the bottom.</figcaption></figure>
+        <figure><div class="fig zoom" style="background:#f4eae0"><span class="figbar">NEW DESIGN</span><picture><source srcset="../assets/client-portal/login-after.webp" type="image/webp"><img src="../assets/client-portal/login-after.jpg" loading="lazy" width="572" height="864" alt="The new client login: logo and company name, a primary Log in with a link button with the note Get instant access without a password, then an Or divider, email and password fields, a secondary Log in button, Forgot password, and First time logging in? Create a password"></picture></div><figcaption><b>AFTER</b>“Log in with a link” is the main call to action; the password is secondary.</figcaption></figure>
+      </div>
+      <div class="dres col"><span class="n">+20%</span><p>use of the link login in the 60 days after release.</p></div>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Process</p>
-      <p class="body">The before/after shows the shift those findings drove: from one flat, unbranded page to a full workspace with navigation, project details, and files, wearing the member's own colors and imagery.</p>
-      <div class="cmp" style="aspect-ratio:700/462">
+      <p class="label">What shipped</p>
+      <h2 class="hl">From one flat page to a workspace in the member's brand</h2>
+      <p class="body">Side navigation, an overview page, full member-set branding, and the new login. Alongside the portal itself I designed its design settings area and the improved client authentication.</p>
+      <div class="cmp" style="aspect-ratio:700/462;margin-top:28px">
         <img class="cmp-after" src="../assets/client-portal/portal-after-cmp.jpg" srcset="../assets/client-portal/portal-after-cmp.webp" loading="lazy" alt="The redesigned portal in a makeup artist's brand: burgundy sidebar with Overview, Activity, Tasks, Files, Payments and Notes, a full-width cover photo, then project details and messages cards">
         <img class="cmp-before" src="../assets/client-portal/portal-before.jpg" srcset="../assets/client-portal/portal-before.webp" loading="lazy" alt="The old client portal: a single page with a generic forest cover photo, the project name and date, participant avatars, and a row of tabs (Activity, Files, Payments, Notes, Details) over a plain details card. No branding, no navigation">
         <span class="cmp-bar" aria-hidden="true"></span><span class="cmp-knob" aria-hidden="true">‹ ›</span>
         <span class="cmp-tag cmp-tag-old" aria-hidden="true">OLD</span><span class="cmp-tag cmp-tag-new" aria-hidden="true">NEW</span>
         <input type="range" min="0" max="100" value="70" aria-label="Client portal, before and after: drag to reveal the old design on the left and the new design on the right">
       </div>
-      <p class="cap">Drag the handle to compare the old portal with the redesign.</p>
-      <p class="body" style="margin-top:28px">Not everything the test pointed to made the release. It had to be an MVP, and two of the winning ideas carried heavy dev cost: the notifications center (56% in the test) and surfacing outstanding items. I decided to cut both rather than thin out the whole release, keeping the improvements big enough to make a difference: side navigation, the overview page, and full branding. Both cuts were parked with the same rule: if the need shows up in feedback after release, they come back onto the roadmap.</p>
-      <p class="body">While working on the portal itself, I also designed two features to support the experience holistically: a design settings area for the portal, and an improved client authentication and login experience.</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(24.5px,3.5vw,33px);line-height:1.28;letter-spacing:-.015em;color:#1a1a17;margin:0;max-width:30ch">“The client experience is so important because… if it's not done correctly, it could break the relationship.”</p>
-      <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;margin:22px 0 0">VERBATIM FROM A MEMBER INTERVIEW (DIGITAL MARKETING &amp; SEO)</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">What shipped</p>
-      <p class="body">A new client portal that can be branded and customized to the member's needs.</p>
-      <div class="bv" style="margin-top:28px">
+      <p class="cap">Drag the handle to compare. Tabs became side navigation; the generic cover and plain card became the member's colors and imagery.</p>
+      <div class="bv" style="margin-top:44px">
         <div class="bv-stage zoom"><img class="on" src="../assets/client-portal/brand-1.jpg" srcset="../assets/client-portal/brand-1.webp" loading="lazy" alt="The shipped portal in a makeup artist's brand: burgundy sidebar, a cover photo of a model with butterfly wings, then project details, messages, tasks and active files" data-bv="0"><img class="" src="../assets/client-portal/brand-2.jpg" srcset="../assets/client-portal/brand-2.webp" loading="lazy" alt="The shipped portal in a graphic designer's brand: black sidebar with a green highlight, a laptop cover photo, and the same project details, messages, tasks and files layout" data-bv="1"><img class="" src="../assets/client-portal/brand-3.jpg" srcset="../assets/client-portal/brand-3.webp" loading="lazy" alt="The shipped portal in a caterer's brand: warm cream background, brown sidebar and buttons, a food cover photo, and the project details, messages, tasks and files cards" data-bv="2"><img class="" src="../assets/client-portal/brand-4.jpg" srcset="../assets/client-portal/brand-4.webp" loading="lazy" alt="The shipped portal in a florist's brand: light grey sidebar with a dusty-pink highlight, a botanical rose illustration as the cover, then project details and messages" data-bv="3"></div>
         <div class="bv-thumbs" role="group" aria-label="Choose a member's brand">
         <button type="button" class="bv-thumb" data-bv="0" aria-pressed="true"><span class="bv-pic"><img src="../assets/client-portal/brand-1-thumb.jpg" srcset="../assets/client-portal/brand-1-thumb.webp" loading="lazy" alt=""></span><span>Makeup artist</span></button>
@@ -241,23 +305,15 @@
         <button type="button" class="bv-thumb" data-bv="3" aria-pressed="false"><span class="bv-pic"><img src="../assets/client-portal/brand-4-thumb.jpg" srcset="../assets/client-portal/brand-4-thumb.webp" loading="lazy" alt=""></span><span>Florist</span></button>
         </div>
       </div>
-      <p class="cap">The same portal, four members' brands: page and sidebar color, highlight color, and cover imagery are all member-set. Click a thumbnail to switch, click the large image to enlarge.</p>
-
-      <p class="body" style="margin-top:44px">The portal branding customization modal. To keep it scalable, instead of giving members an option to select every color on the page, I limited the selection to three: background, sidebar, and highlight (used for buttons, links, the side nav selection, and other accent elements that would come down the road). I decided to keep the font color in the side nav automatically black or white, using an accessibility calculation, and kept the text readable by giving the cards a white background and not letting the running text be customizable.</p>
-      <div class="fig zoom" style="margin-top:28px"><picture><source srcset="../assets/client-portal/customize-modal.webp" type="image/webp"><img src="../assets/client-portal/customize-modal.jpg" loading="lazy" width="1400" height="903" alt="The Customize portal modal: on the left, Portal styles and Login page tabs, then controls for page background color, highlight color, font, side bar color, button text color, corner radius and button font; on the right, a live desktop/mobile preview of the portal; Revert to default and Save changes buttons at the bottom"></picture></div>
-
-      <p class="body" style="margin-top:44px">A new login page for easier access. It pushes the client toward an easier and faster (but still secure) link login instead of a password, by something as simple as changing the hierarchy: the link became the main call to action, and the password a secondary one. In the 60 days after release, use of the link login rose 20%.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px">
-        <div class="fig zoom" style="background:#f4eae0"><span class="figbar">OLD DESIGN</span><picture><source srcset="../assets/client-portal/login-before.webp" type="image/webp"><img src="../assets/client-portal/login-before.jpg" loading="lazy" width="566" height="756" alt="The old client login: company name, email and password fields with a Log in button, Forgot password link, then an Or divider and a small Email me a link button at the bottom"></picture></div>
-        <div class="fig zoom" style="background:#f4eae0"><span class="figbar">NEW DESIGN</span><picture><source srcset="../assets/client-portal/login-after.webp" type="image/webp"><img src="../assets/client-portal/login-after.jpg" loading="lazy" width="572" height="864" alt="The new client login: logo and company name, a primary Log in with a link button with the note Get instant access without a password, then an Or divider, email and password fields, a secondary Log in button, Forgot password, and First time logging in? Create a password"></picture></div>
-      </div>
+      <p class="cap">The same portal in four members' brands. Layout, white cards and running text stay fixed; colors and cover imagery are the member's. Click a thumbnail to switch.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Outcome</p>
-      <p class="body">Shipped a rebranded portal with side navigation, an overview page, full member-set branding, and an improved login and authentication experience, aimed at the problem that started it: a portal that only 10% of clients ever logged into. Once it looked like their own business, members put it in front of clients far more, and the share of clients logging in climbed to 22.6% over the 30 days post release. Both portal sharing and take-up of the new branding controls ran well past their targets.</p>
+      <h2 class="hl">22.6% of clients logged in within 30 days of release</h2>
+      <p class="body">The release went after the problem that started it: a portal that only 10% of clients ever logged into. After release, members shared the portal more, and the share of clients logging in reached 22.6% over the 30 days post release. Portal sharing and take-up of the new branding controls both ran past their targets.</p>
       <div class="stats" style="padding-top:28px">
-        <div><span class="n">22.6%</span><span class="d">of clients now log into the portal, up from 10% before</span></div>
+        <div><span class="n">22.6%</span><span class="d">of clients logged in, 30 days post release · 10% had ever logged in before</span></div>
         <div><span class="n">+17%</span><span class="d">more members sharing their portal · goal was 10%</span></div>
         <div><span class="n">30%</span><span class="d">of active-portal members personalized branding · goal was 20%</span></div>
         <div><span class="n">+20%</span><span class="d">more clients logging in with a link · 60 days post release</span></div>
@@ -476,6 +532,14 @@
   }
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
   scan();
+})();
+</script>
+<script>
+/* Deep links to a decision (#d1, #d2...): the x-dc renderer builds the page after load, so jump once the rendered target (data-dc-tpl) exists. */
+(function(){
+  var h=decodeURIComponent(location.hash.slice(1)),n=0;
+  if(!h)return;
+  (function go(){var el=document.getElementById(h);if(el&&el.hasAttribute("data-dc-tpl")){el.scrollIntoView({behavior:"instant"});return;}if(n++<50)setTimeout(go,100);})();
 })();
 </script>
 </body>

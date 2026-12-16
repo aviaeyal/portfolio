@@ -29,6 +29,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,401&display=swap" rel="stylesheet">
 <link href="../assets/tldr.css?v=20261215" rel="stylesheet">
 <link href="../assets/case.css?v=20261216b" rel="stylesheet">
+<link href="../assets/story.css?v=20261216" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
   body{margin:0;background:#fbfbf9;color:#121210;font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -131,7 +132,14 @@
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">2023</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Scoping → ship</span></div>
     </div>
-
+    <div class="mypart">
+      <span>MY PART</span>
+      <ul>
+        <li>Designed a new contact fields modal, and redesigned the project fields modal</li>
+        <li>Added typed custom fields, and control over what clients see</li>
+        <li>Scoped the MVP to five field types</li>
+      </ul>
+    </div>
     <div class="tldr">
       <h2 class="tldr-h">TL;DR</h2>
       <div class="tldr-ba">
@@ -151,27 +159,46 @@
       </div>
     </div>
 
+    <nav class="keydec" aria-label="Key decisions">
+      <p>KEY DECISIONS</p>
+      <ol>
+        <li><a href="#d1"><span class="kn">01 · SCOPE</span><span class="kt">Five field types first, select lists in V2</span><span class="kd">Lists needed their own management, which would have doubled the dev effort.</span></a></li>
+        <li><a href="#d2"><span class="kn">02 · VISIBILITY</span><span class="kt">Ask about visibility only where clients can see</span><span class="kd">Project fields get a visible / not visible split. Contact fields don't.</span></a></li>
+        <li><a href="#d3"><span class="kn">03 · DATA RULES</span><span class="kt">Rules for after a field is created</span><span class="kd">Rename, type lock and delete, designed so client data doesn't break.</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div style="padding:52px 0">
       <p class="label">Context</p>
-      <p class="body">No two service businesses track the same things. A photographer cares about shoot locations; a coach about session counts. HoneyBook’s project and contact records were mostly fixed: a handful of locked default fields, plus a generic short-text slot on projects, and nothing custom at all on contacts. Everything else went into notes and manual workarounds, and the same gap kept surfacing independently across users: requests to track referrals and important dates, to build fully custom field mappings, to decide which fields are visible to their client, and simply to add more fields to a client record.</p>
+      <h2 class="hl">No two businesses track the same things, but every record had the same fixed fields</h2>
+      <p class="body">A photographer cares about shoot locations; a coach about session counts. HoneyBook’s project and contact records were mostly fixed: a handful of locked default fields, plus a generic short-text slot on projects, and nothing custom at all on contacts. Everything else went into notes and manual workarounds.</p>
       <p class="body">The challenge wasn’t just adding fields: it was making them work everywhere users would need, making them easy to find, and doing it while keeping the product simple for people who don't need them.</p>
       <div class="fig zoom"><span class="figbar">Project details · before</span><div class="in" style="max-width:296px"><picture><source srcset="../assets/custom-fields/fields-before.webp" type="image/webp"><img src="../assets/custom-fields/fields-before.jpg" loading="lazy" width="592" height="763" alt="The old Customize project details modal: locked Project Name, Project Type, Date &amp; Location and About the project rows, each marked Visible, a tooltip reading This is a required field that you cannot edit, one blank Short text row with a Label name is required error, an Add link, and a Private details section holding a locked Notes field marked Not visible"></picture></div></div>
       <p class="cap">Before: “Customize project details” had a few locked default fields and one field type (short text), with no way to control visibility: every field except “Notes” was visible to clients.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Motivation</p>
-      <p class="body">Our team’s objective at the time was to improve user satisfaction, and “customization and control” had surfaced as a product gap and a source of dissatisfaction.</p>
-      <p class="body">There is more than one way to improve customization. We chose this direction for three reasons: users were explicitly asking for it, it had been on the roadmap before (and was dropped in an earlier round of prioritization), and it was a relatively easy win, improving an existing capability rather than adding new features on top of weak existing ones.</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Data &amp; insights</p>
-      <p class="body">The case for the feature came from user research that predated it. In a survey of 789 users asked how HoneyBook performed against their expectations, customization and personalization scored 3.5 out of 5: below product quality, support and ease of use, and level with navigation. Users were rating the product well on doing the job, and worse on letting them do it their way. This was joined by voices from the user community, with specific requests around fields. The workarounds for tracking data on contacts were the private notes area, which is plain text, or the Notes feature, which can’t be referenced from other parts of the product.</p>
+      <h2 class="hl">Users rated HoneyBook well on doing the job, and worse on letting them do it their way</h2>
+      <p class="body">The case for the feature came from user research that predated it. Our team’s objective at the time was to improve user satisfaction, and “customization and control” had surfaced as a product gap and a source of dissatisfaction.</p>
+      <div class="pairs-h col" aria-hidden="true"><span>WHAT THE DATA SHOWED</span><span>WHAT IT MEANT FOR THE FEATURE</span></div>
+      <ul class="pairs col">
+        <li><p class="pf" style="margin:0"><b>3.5 / 5</b>for customization and personalization, in a survey of 789 users: below product quality, support and ease of use, and level with navigation.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Focus</span>Customization became the gap to close.</p></li>
+        <li><p class="pf" style="margin:0"><b>Workarounds</b>Data on contacts lived in private notes (plain text) or in Notes, which can’t be referenced from other parts of the product.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Requirement</span>Fields had to be usable where users write: contracts, text blocks and emails.</p></li>
+        <li><p class="pf" style="margin:0"><b>Top 5</b>Efficiency and organization ranked in the top five business priorities for every segment.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Fit</span>The two jobs custom fields serve.</p></li>
+      </ul>
       <div class="fig zoom"><span class="figbar">Product expectations survey results</span><div class="in" style="max-width:559px"><picture><source srcset="../assets/custom-fields/research-expectations.webp" type="image/webp"><img src="../assets/custom-fields/research-expectations.jpg" loading="lazy" width="1118" height="534" alt="Bar chart, Meeting Expectations (average 1 to 5), N = 789: product quality 3.8, customer support 3.7, efficiency 3.7, navigation 3.5, accessibility 3.5, customization and personalization 3.5 (highlighted), user feedback and iteration 3.4, education and documentation 3.4, collaboration 3.2, integration with other software 3.2, AI integration 3.1"></picture></div></div>
       <p class="cap">Survey question: “to what extent does HoneyBook perform above or below your expectations?” customization and personalization scored at 3.5/5.</p>
+      <details class="more col">
+        <summary>Top priorities by segment</summary>
+        <div class="in">
       <div class="fig zoom"><span class="figbar">Users' top priorities by segment</span><div class="in" style="max-width:570px"><picture><source srcset="../assets/custom-fields/research-priorities.webp" type="image/webp"><img src="../assets/custom-fields/research-priorities.jpg" loading="lazy" width="1140" height="562" alt="Stacked bar chart answering Which of the following are top priorities for you and your business right now, for consultants, well-performing users and everyone else. Business efficiency, client experience, marketing and branding, organization and increase revenue are outlined in every row, each at roughly 8 to 14 percent"></picture></div></div>
       <p class="cap">Top business priorities by segment. Efficiency and organization, the two jobs custom fields serve, rank in the top five for every segment.</p>
+        </div>
+      </details>
+      <p class="body" style="margin-top:36px">There is more than one way to improve customization. We chose this direction for three reasons: users were explicitly asking for it, it had been on the roadmap before (and was dropped in an earlier round of prioritization), and it was a relatively easy win, improving an existing capability rather than adding new features on top of weak existing ones.</p>
       <div class="stats">
         <div><span class="n">3.5/5</span><span class="d">customization rating, n=789 user survey</span></div>
         <div><span class="n">26%</span><span class="d">named efficiency as the top benefit of joining HoneyBook</span></div>
@@ -180,7 +207,15 @@
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Framing the scope</p>
-      <p class="body">The scope included custom fields on projects and contacts, up to 25 per entity, each with a name and a type. We chose 25 after reviewing how many fields users already had, counting only repeating fields, and planned to track usage after release and adjust. (After community feedback, we raised it to 50.) Fields can be used as smart fields in contracts, text blocks and emails, and filled in automatically from a questionnaire. That is a large surface, so the first job was deciding what the first release had to contain to be useful, and what could wait. The first version had five field types:</p>
+      <h2 class="hl">A large surface: two record types, 25 fields each, used across contracts, emails and questionnaires</h2>
+      <p class="body">The scope included custom fields on projects and contacts, up to 25 per entity, each with a name and a type. We chose 25 after reviewing how many fields users already had, counting only repeating fields, and planned to track usage after release and adjust. Fields can be used as smart fields in contracts, text blocks and emails, and filled in automatically from a questionnaire. That is a large surface, so the first job was deciding what the first release had to contain to be useful, and what could wait.</p>
+      <p class="body">Managing fields is an admin job. Creating, renaming and deleting fields sits behind admin permissions in company settings, not inside each project.</p>
+    </div>
+
+    <div id="d1" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 01 · Scope</p>
+      <h2 class="hl">Five field types first; select lists waited for V2</h2>
+      <p class="body">The first version had five field types:</p>
       <div class="tbl c2">
         <div class="r h"><span>Type</span><span>Used for</span></div>
         <div class="r"><span>Text</span><span>One line of text. Best for short details, like “color scheme”</span></div>
@@ -189,21 +224,16 @@
         <div class="r"><span>Number</span><span>Guest count, chairs needed, cost of one printed photograph</span></div>
         <div class="r"><span>Link</span><span>Social media accounts, client’s website</span></div>
       </div>
-      <p class="body">Two more field types, single-select and multi-select, were planned but moved to V2. Both let users pick from a reusable list they define, such as venue names or paper types. Those lists needed their own management (adding, editing, reordering and deleting values already in use), which would have doubled the dev effort, and text fields could cover the need until V2 was prioritized.</p>
-      <p class="body"><em>Field visibility</em><br>Visibility to clients only matters for project fields: Project fields hold details about a specific project and can be shown to the client in the portal; contact fields store information about the client and are never shown to them. So the contact modal drops the visible/hidden split entirely.</p>
-      <p class="body"><em>Location in the product</em><br>Managing fields is an admin job. Creating, renaming and deleting fields sits behind admin permissions in company settings, not inside each project.</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Design decisions</p>
-      <p class="body">Every field needed rules for after creation, since client data doesn’t stay static. A renamed field updates everywhere it’s already in use rather than breaking silently. A field’s type locks once created, so a date field can’t quietly become a text field under existing data. Deleting a field clears it from the list but keeps the values already saved on projects, since removing a field shouldn’t mean losing a client’s history.</p>
-      <p class="body">Default fields, like project name, project type, and date and location, ship locked, so the 25-field cap is headroom for what’s actually custom, not a ceiling users hit right away.</p>
-      <p class="body">Adding a field meant a small, focused decision: name it, then pick a type scoped to what the data actually needs, not a blank spreadsheet cell.</p>
-      <div class="fig zoom"><span class="figbar">Add custom project field modal</span><div class="in" style="max-width:471px"><picture><source srcset="../assets/custom-fields/fields-add.webp" type="image/webp"><img src="../assets/custom-fields/fields-add.jpg" loading="lazy" width="946" height="688" alt="Add custom field modal for a project: an empty Field name input with a 0/100 counter, a Field type dropdown set to Text, a checked Visible to clients checkbox, and Cancel and Add buttons"></picture></div></div>
-      <div class="fig zoom" style="margin-top:16px"><span class="figbar">Add custom contact field modal</span><div class="in" style="max-width:471px"><picture><source srcset="../assets/custom-fields/fields-add-contact.webp" type="image/webp"><img src="../assets/custom-fields/fields-add-contact.jpg" loading="lazy" width="943" height="685" alt="Add custom field modal for a contact: Field name filled in as Birthday with an 8/100 counter, Field type set to Date, both marked required, and Cancel and Add buttons. There is no visibility checkbox"></picture></div></div>
-      <p class="cap">How adding a field works: you name it and pick a type. For project fields, you also set visibility.</p>
-      <p class="body" style="margin-top:28px">The fields are sorted into two sections, visible and not visible, so you can see at a glance what the client can and can't see.</p>
-      <p class="body">To pressure-test custom fields against a real-life scenario, here is an example project for a user who makes cakes for parties.</p>
+      <dl class="dfacts col" style="margin-top:28px">
+        <dt>Deferred</dt><dd><b>Single-select and multi-select.</b> Both let users pick from a reusable list they define, such as venue names or paper types.</dd>
+        <dt>Why</dt><dd>Those lists needed their own management (adding, editing, reordering and deleting values already in use), which would have <b>doubled the dev effort</b>.</dd>
+        <dt>Cost of waiting</dt><dd>Text fields could cover the need until V2 was prioritized. For a cake flavor, a closed list fits better, but text also does the job.</dd>
+        <dt>What happened</dt><dd>A few months later, prompted by community requests, another team released a V2 with single-select, multi-select and reordering.</dd>
+      </dl>
+      <details class="more col">
+        <summary>Pressure test: a cake maker's project</summary>
+        <div class="in">
+          <p class="body">To pressure-test custom fields against a real-life scenario, here is an example project for a user who makes cakes for parties.</p>
       <div class="tbl c3">
         <div class="r h"><span>Field</span><span>Type</span><span>Notes</span></div>
         <div class="r"><span>Cake flavor</span><span>Text (single-select in V2)</span><span>This is an example where closed list fits better, but text also does the job.</span></div>
@@ -213,42 +243,74 @@
         <div class="r"><span>Number of layers</span><span>Number</span><span></span></div>
         <div class="r"><span>Reference image</span><span>Link</span><span>Can link to a specific image or a Pinterest board for example.</span></div>
       </div>
-      <p class="body">These fields can be collected with a questionnaire, and later tracked in the project and used in contracts, text blocks and emails.</p>
+          <p class="body" style="margin-top:18px">These fields can be collected with a questionnaire, and later tracked in the project and used in contracts, text blocks and emails.</p>
+        </div>
+      </details>
+    </div>
+
+    <div id="d2" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 02 · Visibility</p>
+      <h2 class="hl">Ask about visibility only where a client can actually see the field</h2>
+      <p class="body">Visibility to clients only matters for project fields: project fields hold details about a specific project and can be shown to the client in the portal; contact fields store information about the client and are never shown to them. So the contact modal drops the visible/hidden split entirely.</p>
+      <div class="vs">
+        <figure><div class="fig anno zoom"><span class="figbar">ADD PROJECT FIELD</span><picture><source srcset="../assets/custom-fields/fields-add.webp" type="image/webp"><img src="../assets/custom-fields/fields-add.jpg" loading="lazy" width="946" height="688" alt="Add custom field modal for a project: an empty Field name input with a 0/100 counter, a Field type dropdown set to Text, a checked Visible to clients checkbox, and Cancel and Add buttons"></picture></div><figcaption><b>PROJECT FIELD</b>Name, type, and a “Visible to clients” checkbox.</figcaption></figure>
+        <figure><div class="fig zoom"><span class="figbar">ADD CONTACT FIELD</span><picture><source srcset="../assets/custom-fields/fields-add-contact.webp" type="image/webp"><img src="../assets/custom-fields/fields-add-contact.jpg" loading="lazy" width="943" height="685" alt="Add custom field modal for a contact: Field name filled in as Birthday with an 8/100 counter, Field type set to Date, both marked required, and Cancel and Add buttons. There is no visibility checkbox"></picture></div><figcaption><b>CONTACT FIELD</b>Name and type only. Contact fields are always private, so there is nothing to ask.</figcaption></figure>
+      </div>
+      <p class="body" style="margin-top:36px">In the project modal, fields are sorted into two sections, visible and not visible, so you can see at a glance what the client can and can't see.</p>
+      <div class="fig anno zoom" style="margin-top:28px"><span class="figbar">Manage project fields</span><div style="position:relative"><picture><source srcset="../assets/custom-fields/fields-project.webp" type="image/webp"><img src="../assets/custom-fields/fields-project.jpg" loading="lazy" width="1400" height="1061" alt="Manage project fields modal over company settings: an Add custom field link, a Visible to clients section with locked Project name, Project type, Date and location and About the project fields plus a custom Selected services long text field, and a Not visible to clients section holding a draggable Private notes text field"></picture><span class="pin" style="left:26.4%;top:29.2%" aria-hidden="true">1</span><span class="pin" style="left:26.4%;top:69.6%" aria-hidden="true">2</span><span class="pin" style="left:73%;top:33.8%" aria-hidden="true">3</span><span class="pin" style="left:73%;top:60.7%" aria-hidden="true">4</span></div></div>
+      <ol class="anno-key">
+        <li><span aria-hidden="true">1</span><div><b>Visible to clients</b>: shown in the client portal</div></li>
+        <li><span aria-hidden="true">2</span><div><b>Not visible to clients</b>: only you and your team</div></li>
+        <li><span aria-hidden="true">3</span><div><b>Default fields</b> ship locked; other features depend on them</div></li>
+        <li><span aria-hidden="true">4</span><div><b>A custom field</b>, with its own menu to edit or delete</div></li>
+      </ol>
+    </div>
+
+    <div id="d3" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 03 · Data rules</p>
+      <h2 class="hl">Rules for what happens after a field is created</h2>
+      <p class="body">Every field needed rules for after creation, since client data doesn’t stay static.</p>
+      <dl class="dfacts col">
+        <dt>Rename</dt><dd>Updates everywhere the field is already in use, <b>rather than breaking silently</b>.</dd>
+        <dt>Change type</dt><dd>Not allowed. A field’s type locks once created, so a date field can’t quietly become a text field under existing data.</dd>
+        <dt>Delete</dt><dd>Clears the field from the list but <b>keeps the values already saved</b> on projects, since removing a field shouldn’t mean losing a client’s history.</dd>
+        <dt>Defaults</dt><dd>Project name, project type, and date and location ship locked, so the 25-field cap is headroom for what’s actually custom, not a ceiling users hit right away.</dd>
+      </dl>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">What shipped</p>
-      <p class="body">Two settings modals, one per entity (Project / contact), in company settings under Preferences.<br>Both list the locked defaults with their type.<br>Only the project modal carries the visible / not visible split, because only project fields are ever visible to clients.</p>
-      <div class="fig zoom"><span class="figbar">Manage project fields</span><picture><source srcset="../assets/custom-fields/fields-project.webp" type="image/webp"><img src="../assets/custom-fields/fields-project.jpg" loading="lazy" width="1400" height="1061" alt="Manage project fields modal over company settings: an Add custom field link, a Visible to clients section with locked Project name, Project type, Date and location and About the project fields plus a custom Selected services long text field, and a Not visible to clients section holding a draggable Private notes text field"></picture></div>
-      <p class="cap">Manage project fields: Users can add, edit and delete fields, but can't change the default system fields that other features depend on.</p>
-      <div class="fig zoom"><span class="figbar">Manage contact fields</span><picture><source srcset="../assets/custom-fields/fields-contact.webp" type="image/webp"><img src="../assets/custom-fields/fields-contact.jpg" loading="lazy" width="1396" height="1058" alt="Manage contact fields modal over company settings, noting that all contact fields are not visible to clients: locked Full name, Email address, Phone number, Organization, Mailing address and Private comments fields, and a custom Birthday date field with a menu"></picture></div>
-      <p class="cap">Manage contact fields: same as project fields, except there's no visibility split, since contact fields are always private.</p>
-      <p class="body" style="margin-top:28px">Once created, a field shows up empty on every project or contact, in the project Details tab and the contact record, and in the smart-field list in contracts, text blocks and the email composer, so the data users capture is usable where they write.</p>
-      <p class="body">Discoverability came from putting fields where users already work rather than adding a new destination: “New” tags on Project fields and Contact fields in settings, a field list inside the smart-field menu (opened from the side menu or by typing { in a text block), and a “Custom fields” group in the contacts table’s column picker, with a link back to manage them.</p>
+      <h2 class="hl">Fields show up where users already work, instead of in a new destination</h2>
+      <p class="body">Two settings modals, one per entity, in company settings under Preferences. Once created, a field shows up empty on every project or contact, in the project Details tab and the contact record, and in the smart-field list in contracts, text blocks and the email composer, so the data users capture is usable where they write.</p>
+      <p class="body">Discoverability came from the same idea: “New” tags on Project fields and Contact fields in settings, a field list inside the smart-field menu (opened from the side menu or by typing { in a text block), and a “Custom fields” group in the contacts table’s column picker, with a link back to manage them.</p>
       <div class="fig zoom"><span class="figbar">Use custom fields in a file</span><picture><source srcset="../assets/custom-fields/fields-in-file.webp" type="image/webp"><img src="../assets/custom-fields/fields-in-file.jpg" loading="lazy" width="1396" height="873" alt="File editor with a text block selected and the Smart fields side panel open. The Field name dropdown lists Client fields (Client birthday 15/09/89, Client lead source, Clients cat name bella, Clients Company name Acme &amp; co.) and Project fields (Project name Consulting program, Project budget)"></picture><picture style="border-top:1px solid #14141216"><source srcset="../assets/custom-fields/fields-in-file-brace.webp" type="image/webp"><img src="../assets/custom-fields/fields-in-file-brace.jpg" loading="lazy" width="1396" height="873" alt="The same text block after typing an opening brace: an inline menu lists the same client and project fields with their values, while the side panel offers suggested smart fields and a Manage fields link"></picture></div>
       <p class="cap">How using a field works: in a text block, add the field from the side panel or type { to open the field list.</p>
       <div class="fig zoom"><span class="figbar">Show/hide columns in contacts table</span><picture><source srcset="../assets/custom-fields/fields-columns.webp" type="image/webp"><img src="../assets/custom-fields/fields-columns.jpg" loading="lazy" width="1396" height="844" alt="Contacts table with the Show / hide columns menu open: default columns such as Organization, Email, Phone and Projects, then a Custom fields group with a checked Birthday column and a Manage custom fields link"></picture></div>
       <p class="cap">Custom fields also appear as optional columns in the contacts table, grouped under “Custom fields”, with a link to manage them.</p>
+      <div class="fig zoom"><span class="figbar">Manage contact fields</span><picture><source srcset="../assets/custom-fields/fields-contact.webp" type="image/webp"><img src="../assets/custom-fields/fields-contact.jpg" loading="lazy" width="1396" height="1058" alt="Manage contact fields modal over company settings, noting that all contact fields are not visible to clients: locked Full name, Email address, Phone number, Organization, Mailing address and Private comments fields, and a custom Birthday date field with a menu"></picture></div>
+      <p class="cap">Manage contact fields: same as project fields, except there's no visibility split, since contact fields are always private.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Rollout</p>
-      <p class="body">The feature rolled out in stages, first to 30% of users, then a second milestone to another 30%, before opening to everyone, so edge cases like the delete-but-keep-history behavior surfaced before every user had it. For example, a request for more than 25 fields came up a few times, so we raised the limit to 50.</p>
+      <h2 class="hl">Rolled out in stages, and the 25-field cap became 50</h2>
+      <p class="body">The feature rolled out in stages, first to 30% of users, then a second milestone to another 30%, before opening to everyone, so edge cases like the delete-but-keep-history behavior surfaced before every user had it. A request for more than 25 fields came up a few times, so we raised the limit to 50.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Outcome</p>
+      <h2 class="hl">10K companies created at least one custom field by the end of the rollout</h2>
       <p class="body">Shipped a custom-fields system that scales from a solo freelancer to a growing team without overwhelming either: users who never open the settings see nothing new, and users who need it get typed, customizable data that follows them into files and emails.</p>
-      <p class="body">A few months later, prompted by community requests, another team released a V2 with single-select, multi-select and reordering.</p>
-      <div class="stats" style="padding-top:28px">
+      <div class="stats">
         <div><span class="n">10K</span><span class="d">companies created at least one custom field</span></div>
         <div><span class="n">15%</span><span class="d">of active companies using custom fields</span></div>
       </div>
-      <p class="cap" style="margin-top:14px">Figures as of the end of the rollout test.</p>
+      <p class="cap">Figures as of the end of the rollout test.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Looking back</p>
+      <h2 class="hl">A conservative cap was easy to raise, and designing the next steps early paid off</h2>
       <p class="body">We started with a conservative cap of 25 fields per entity. Raising it was an easy fix once we saw it had to change, and it showed the value of saving resources for post-release iterations and of rolling out gradually. Designing the next steps early (reordering, selection types) also paid off: it paved the way for the next iterations.</p>
     </div>
   </section>
@@ -423,6 +485,14 @@
   }
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
   scan();
+})();
+</script>
+<script>
+/* Deep links to a decision (#d1, #d2...): the x-dc renderer builds the page after load, so jump once the rendered target (data-dc-tpl) exists. */
+(function(){
+  var h=decodeURIComponent(location.hash.slice(1)),n=0;
+  if(!h)return;
+  (function go(){var el=document.getElementById(h);if(el&&el.hasAttribute("data-dc-tpl")){el.scrollIntoView({behavior:"instant"});return;}if(n++<50)setTimeout(go,100);})();
 })();
 </script>
 </body>

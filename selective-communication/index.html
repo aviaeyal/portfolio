@@ -29,6 +29,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,401&display=swap" rel="stylesheet">
 <link href="../assets/tldr.css?v=20261215" rel="stylesheet">
 <link href="../assets/case.css?v=20261216b" rel="stylesheet">
+<link href="../assets/story.css?v=20261216" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
   body{margin:0;background:#fbfbf9;color:#121210;font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -207,7 +208,7 @@
         <span class="fte-cursor" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 2 L3 20 L8 15.4 L11.5 22 L14.6 20.4 L11.1 14 L17.6 14 Z" fill="#fbfbf9" stroke="#121210" stroke-width="1.5" stroke-linejoin="round"></path></svg></span>
       </div>
     </div>
-    <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 0">The first-time experience I designed to introduce the feature: three steps, each one naming a thing you can now do. <span style="color:#c8c6bd">(click any image below to enlarge)</span></p>
+    <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 0">The first-time experience I designed to introduce the feature: three steps, each one naming a thing you can now do.</p>
   </div>
 
   <section style="max-width:900px;margin:0 auto;padding:0 28px">
@@ -216,6 +217,15 @@
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">PM · engineering · research</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">2024</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Discovery → ship</span></div>
+    </div>
+    <div class="mypart">
+      <span>MY PART</span>
+      <ul>
+        <li>Mapped the permission flows: every interaction type and participant state</li>
+        <li>Explored two directions for where per-person file access lives, and chose one</li>
+        <li>Designed recipient control for the message feed, file sharing and file access</li>
+        <li>Designed the first-time experience that introduces the feature</li>
+      </ul>
     </div>
 
     <div class="tldr">
@@ -237,82 +247,119 @@
       </div>
     </div>
 
+    <nav class="keydec" aria-label="Key decisions">
+      <p>KEY DECISIONS</p>
+      <ol>
+        <li><a href="#d1"><span class="kn">01 · ONE PATTERN</span><span class="kt">Every message starts with who it's for</span><span class="kd">The same “see who, choose who” control in the feed, file sharing and file access.</span></a></li>
+        <li><a href="#d2"><span class="kn">02 · WHERE CONTROL LIVES</span><span class="kt">Per-person access in its own dialog</span><span class="kd">Recipients stay in the send flow; finer-grained access moves out of it.</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div style="padding:52px 0">
       <p class="label">Context</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0 0 18px">A HoneyBook project is not always one-to-one. It can hold clients, collaborators, and team members, but before Selective Sharing, every email and shared file went to all of them at once. That's fine for a true 1:1 project; the moment a project involves more than one client, a collaborator, or a team member, it turns risky: the wrong person seeing the wrong message, or opening a file that wasn't meant for them.</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0 0 20px">Three problems kept surfacing:</p>
-      <ul style="margin:0 0 6px;padding-left:1.15em;font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34">
+      <h2 class="hl">Every message and file went to everyone on the project</h2>
+      <p class="body">A HoneyBook project is not always one-to-one. It can hold clients, collaborators, and team members, but before Selective Sharing, every email and shared file went to all of them at once. That's fine for a true 1:1 project; the moment a project involves more than one client, a collaborator, or a team member, it turns risky: the wrong person seeing the wrong message, or opening a file that wasn't meant for them.</p>
+      <p class="body">Take a project with two clients (the demo data in these screenshots). A reply always went to everyone already in the thread, and there was no way to send a message to only one of them.</p>
+      <div class="scn">
+        <figure><div class="fig zoom"><picture><source srcset="../assets/selective-communication/scenario-before.webp" type="image/webp"><img src="../assets/selective-communication/scenario-before.jpg" loading="lazy" width="1503" height="236" alt="Before: the reply composer header reads Reply to: jane and avia, with no way to change the recipients, above the subject Re: Logo design proposal"></picture></div><figcaption><b>BEFORE</b>“Reply to” is fixed to whoever was already in the thread.</figcaption></figure>
+        <figure><div class="fig zoom"><picture><source srcset="../assets/selective-communication/scenario-after.webp" type="image/webp"><img src="../assets/selective-communication/scenario-after.jpg" loading="lazy" width="949" height="155" alt="After: the composer header reads Send to, followed by two removable chips, Jane client and John client, and a plus button to add someone"></picture></div><figcaption><b>AFTER</b>“Send to” lists each recipient as a chip. Remove one, or add someone new.</figcaption></figure>
+      </div>
+      <p class="body" style="margin-top:32px">Three problems kept surfacing:</p>
+      <div class="body"><ul>
         <li>No control over who receives an email or message.</li>
         <li>No control over who can access or view a file.</li>
         <li>Communication that felt inefficient and unprofessional to clients.</li>
-      </ul>
-      <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px;margin-top:36px"><span class="figbar">OLD DESIGN</span><picture style="width:100%;display:block"><source srcset="../assets/selective-communication/reply-recipients-before.webp" type="image/webp"><img src="../assets/selective-communication/reply-recipients-before.jpg" loading="lazy" alt="Before: replying in the project feed, with recipients locked to whoever was already in the thread and no way to change them" style="width:100%;display:block"></picture></div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 30px">BEFORE, REPLY: a feed reply always went to everyone already in the thread, with no way to change the recipients.</p>
-      <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px"><span class="figbar">OLD DESIGN</span><picture style="width:100%;display:block"><source srcset="../assets/selective-communication/share-modal-before.webp" type="image/webp"><img src="../assets/selective-communication/share-modal-before.jpg" loading="lazy" alt="Before: the old share modal, a flat email-to list with no per-recipient visibility control" style="width:100%;display:block"></picture></div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 0">BEFORE, SHARE: the old share modal was a flat email-to list, with no way to manage visibility per recipient.</p>
+      </ul></div>
+      <details class="more col">
+        <summary>The full before screenshots</summary>
+        <div class="in">
+          <div class="fig zoom"><span class="figbar">OLD DESIGN</span><picture><source srcset="../assets/selective-communication/reply-recipients-before.webp" type="image/webp"><img src="../assets/selective-communication/reply-recipients-before.jpg" loading="lazy" width="1800" height="1000" alt="Before: replying in the project feed, with recipients locked to whoever was already in the thread and no way to change them"></picture></div>
+          <p class="cap">BEFORE, REPLY: a feed reply always went to everyone already in the thread, with no way to change the recipients.</p>
+          <div class="fig zoom" style="margin-top:24px"><span class="figbar">OLD DESIGN</span><picture><source srcset="../assets/selective-communication/share-modal-before.webp" type="image/webp"><img src="../assets/selective-communication/share-modal-before.jpg" loading="lazy" width="1134" height="758" alt="Before: the old share modal, a flat email-to list with no per-recipient visibility control"></picture></div>
+          <p class="cap">BEFORE, SHARE: the old share modal was a flat email-to list, with no way to manage visibility per recipient.</p>
+        </div>
+      </details>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Research</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0">We ran a study with 30 members to pressure-test the model. 61% wanted to decide case-by-case whether all past communication or only new communication is shared; 32% were uncomfortable with “share everything” as the only option. Most tellingly, 71% framed the value as not spamming clients and protecting sensitive information, not just tidiness. That reframed the design around recipient control and clear visibility, mapped against the underlying participant states.</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(24.5px,3.5vw,33px);line-height:1.28;letter-spacing:-.015em;color:#1a1a17;margin:0;max-width:26ch">71% wanted selective communication to avoid spamming clients and to protect sensitive information.</p>
-      <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;margin:22px 0 0">KEY RESEARCH FINDING</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Data &amp; insights</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0">This wasn't a niche need. One in five emails already goes to multiple participants, 43% of members run 2+ projects with at least one client, and selective communication was the third most-requested feature in the community.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px 40px;margin-top:30px"><div><span style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em">#3</span><span style="font:400 13px/1.4 'General Sans',sans-serif;color:#8a8a82">most-requested feature (195 community votes)</span></div><div><span style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em">20%</span><span style="font:400 13px/1.4 'General Sans',sans-serif;color:#8a8a82">of emails go to multiple participants</span></div><div><span style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em">43%</span><span style="font:400 13px/1.4 'General Sans',sans-serif;color:#8a8a82">of members run 2+ projects with 1+ client</span></div></div>
+      <h2 class="hl">For members, this was about not spamming clients and protecting sensitive information</h2>
+      <p style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:clamp(44px,7vw,64px);line-height:1;letter-spacing:-.02em;color:#121210;margin:8px 0 10px" class="col">71%</p>
+      <p class="body">of the 30 members in our study framed the value that way, not just as tidiness. That reframed the design around recipient control and clear visibility, mapped against the underlying participant states.</p>
+      <p class="body">The same study showed members wanted judgment calls, not one global setting: 61% wanted to decide case by case whether all past communication or only new communication is shared, and 32% were uncomfortable with “share everything” as the only option.</p>
+      <div class="stats">
+        <div><span class="n">#3</span><span class="d">most-requested feature (195 community votes)</span></div>
+        <div><span class="n">20%</span><span class="d">of emails go to multiple participants</span></div>
+        <div><span class="n">43%</span><span class="d">of members run 2+ projects with 1+ client</span></div>
+      </div>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">The problem space</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0 0 28px">The complexity came from several directions at once: different permission levels inside an account, different needs for clients versus collaborators, and different norms across industries, where a wedding planner's project isn't structured like a business consultant's.</p>
-      <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px;background:#fff"><img src="../assets/selective-communication/comms-flowmap.png" loading="lazy" alt="Project-communication permission flows mapped in four columns: Action (Send, View), Entity (file, reply, new message, feed items, messages and emails, files), Variations by entity (new file versus reshared file), and Variations by participant (non-project participants with view only, some project participants, all participants, and whether someone was present from the start or added after the project was in progress)" style="width:100%;display:block"></div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 0">The permission flows I mapped: every interaction type, down to whether someone added mid-project should see what came before. Who sees what was the hard part; the UI was the easy part.</p>
+      <h2 class="hl">Who sees what was the hard part; the UI was the easy part</h2>
+      <p class="body">The complexity came from several directions at once: different permission levels inside an account, different needs for clients versus collaborators, and different norms across industries, where a wedding planner's project isn't structured like a business consultant's.</p>
+      <div class="fig anno zoom" style="margin-top:28px"><img src="../assets/selective-communication/comms-flowmap.png" loading="lazy" width="1752" height="818" alt="Project-communication permission flows mapped in four columns: Action (Send, View), Entity (file, reply, new message, feed items, messages and emails, files), Variations by entity (new file versus reshared file), and Variations by participant (non-project participants with view only, some project participants, all participants, and whether someone was present from the start or added after the project was in progress)"><span class="pin" style="left:64.1%;top:35.8%" aria-hidden="true">1</span><span class="pin" style="left:91%;top:56%" aria-hidden="true">2</span><span class="pin" style="left:97%;top:24.2%" aria-hidden="true">3</span></div>
+      <ol class="anno-key">
+        <li><span aria-hidden="true">1</span><div><b>Some participants, not all</b>: the core of the feature, for every kind of message and file.</div></li>
+        <li><span aria-hidden="true">2</span><div><b>Added mid-project</b>: should they see what came before? 61% wanted to decide case by case.</div></li>
+        <li><span aria-hidden="true">3</span><div><b>Outside the project</b>: people who aren't participants get view-only access.</div></li>
+      </ol>
+      <p class="cap">The permission flows I mapped: action, entity, and every participant variation, down to whether someone added mid-project should see what came before.</p>
     </div>
 
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Exploration</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0 0 28px">For one exploration (the share modal on a file), “Who sees what” could live in more than one place. I explored two directions before committing.</p>
-      <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px"><span class="figbar">DIRECTION 1</span><img src="../assets/selective-communication/concept-inline.png" loading="lazy" alt="Concept one: the Share via link screen with authentication and a per-recipient list, each participant toggled individually for full access" style="width:100%;display:block"></div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 30px">Direction one, permissions inline: authentication and per-recipient access built right into the Share-via-email and Share-via-link screens.</p>
-      <div class="zoom" style="max-width:600px;margin:0 auto;overflow:hidden;border:1px solid #14141216;border-radius:8px"><span class="figbar">DIRECTION 2</span><picture style="width:100%;display:block"><source srcset="../assets/selective-communication/concept-modal.webp" type="image/webp"><img src="../assets/selective-communication/concept-modal.jpg" loading="lazy" alt="Concept two: a lean Share via link screen paired with a separate Manage file access modal that toggles per-participant access" style="width:100%;display:block"></picture></div>
-      <p class="cap w600" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 28px">Direction two, the one I chose: a dedicated “Manage file access” dialog for per-participant control, kept separate from the send flow.</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0">The shipped design kept the best of both: recipients and authentication inline, where the decision gets made, and a separate Manage file access modal for the finer-grained, per-person control.</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Interface</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0 0 28px">The shipped share screen puts every decision in one place: who receives the file, whether they authenticate with a code before opening it, and a direct link to manage per-person access, all before anything sends.</p>
-      <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px"><span class="figbar">NEW DESIGN: tabs, chips, menu, file permissions</span><picture style="width:100%;display:block"><source srcset="../assets/selective-communication/share-screen.webp" type="image/webp"><img src="../assets/selective-communication/share-screen.jpg" loading="lazy" alt="The shipped Share file screen: Share via email and Share via link tabs, an authentication toggle, recipient chips with an In Project dropdown showing who already has access, an Add participant action, and a Manage file access entry" style="width:100%;display:block"></picture></div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 0">The shipped Share screen: per-recipient sending with a view of who already has access, an authentication toggle for sensitive files, “Who can view this file?”, and a Manage file access entry.</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">What shipped</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0 0 28px">The release wasn't one screen. It was one mental model applied everywhere: see who, choose who. The feed composer, file sharing, and access management all got the same recipient control, on desktop and on mobile.</p>
-
+    <div id="d1" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 01 · One pattern</p>
+      <h2 class="hl">Every message starts with who it's for</h2>
+      <p class="body">The release wasn't one screen. It was one mental model applied everywhere: see who, choose who. The feed composer, file sharing, and access management all got the same recipient control.</p>
+      <dl class="dfacts col">
+        <dt>Feed</dt><dd>Every message starts with <b>“Send to”</b>. Pick recipients from the project's participants, or add someone new without leaving the composer.</dd>
+        <dt>File sharing</dt><dd>Per-recipient sending, with a view of <b>who already has access</b>, before anything sends.</dd>
+        <dt>File access</dt><dd><b>One toggle per person.</b> Owners, admins, and super admins always keep access.</dd>
+      </dl>
       <div class="xfade" style="aspect-ratio:1600/1163" role="img" aria-label="Two states of the feed composer: choosing a recipient from the project participants list, then the message addressed to both clients, each shown as a removable chip.">
         <picture><source srcset="../assets/selective-communication/ship-feed-a.webp" type="image/webp"><img src="../assets/selective-communication/ship-feed-a.jpg" loading="lazy" alt="" width="1600" height="1163"></picture>
         <picture class="xf-b"><source srcset="../assets/selective-communication/ship-feed-b.webp" type="image/webp"><img src="../assets/selective-communication/ship-feed-b.jpg" loading="lazy" alt="" width="1600" height="1163"></picture>
       </div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 30px">SHIPPED, FEED: every message starts with “Send to”. Pick recipients from the project's participants, or add someone new without leaving the composer.</p>
+      <p class="cap">SHIPPED, FEED: choosing recipients from the project's participants, then the message addressed to both clients as removable chips.</p>
+      <div class="fig anno zoom" style="margin-top:36px"><picture><source srcset="../assets/selective-communication/share-screen.webp" type="image/webp"><img src="../assets/selective-communication/share-screen.jpg" loading="lazy" width="1600" height="952" alt="The shipped Share file screen: Share via email and Share via link tabs, an authentication toggle, recipient chips with an In Project dropdown showing who already has access, an Add participant action, and a Manage file access entry"></picture><span class="pin" style="left:31.5%;top:30.6%" aria-hidden="true">1</span><span class="pin" style="left:45.5%;top:41.5%" aria-hidden="true">2</span><span class="pin" style="left:72.3%;top:30.6%" aria-hidden="true">3</span><span class="pin" style="left:52.8%;top:83%" aria-hidden="true">4</span></div>
+      <ol class="anno-key">
+        <li><span aria-hidden="true">1</span><div><b>Recipient chips</b>: send to some participants, not all</div></li>
+        <li><span aria-hidden="true">2</span><div><b>In Project</b>: who's on the project, and who already has access</div></li>
+        <li><span aria-hidden="true">3</span><div><b>“Who can view this file?”</b>, answered before sending</div></li>
+        <li><span aria-hidden="true">4</span><div><b>Manage file access</b>: per-person control, one click away</div></li>
+      </ol>
+      <p class="cap">The shipped Share screen puts every decision in one place, before anything sends.</p>
+    </div>
 
+    <div id="d2" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 02 · Where control lives</p>
+      <h2 class="hl">Per-person file access in its own dialog, not in the send flow</h2>
+      <p class="body">For the share modal on a file, “who sees what” could live in more than one place. I explored two directions before committing.</p>
+      <div class="vs">
+        <figure><div class="fig zoom"><span class="figbar">DIRECTION 1 · PERMISSIONS INLINE</span><img src="../assets/selective-communication/concept-inline.png" loading="lazy" width="1820" height="1290" alt="Concept one: the Share via link screen with authentication and a per-recipient list, each participant toggled individually for full access"></div><figcaption><b>EXPLORED</b>Authentication and per-recipient access built right into the Share via email and Share via link screens.</figcaption></figure>
+        <figure><div class="fig zoom"><span class="figbar">DIRECTION 2 · SEPARATE DIALOG</span><picture><source srcset="../assets/selective-communication/concept-modal.webp" type="image/webp"><img src="../assets/selective-communication/concept-modal.jpg" loading="lazy" width="820" height="603" alt="Concept two: a lean Share via link screen paired with a separate Manage file access modal that toggles per-participant access"></picture></div><figcaption><b>CHOSEN</b>A dedicated “Manage file access” dialog for per-participant control, kept separate from the send flow.</figcaption></figure>
+      </div>
+      <dl class="dfacts col" style="margin-top:32px">
+        <dt>In the send flow</dt><dd><b>Recipients and authentication</b>, inline, where the decision gets made.</dd>
+        <dt>In its own dialog</dt><dd><b>Finer-grained, per-person access</b>, reachable from the share screen through Manage file access.</dd>
+      </dl>
+      <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px"><picture style="width:100%;display:block"><source srcset="../assets/selective-communication/ship-access-team.webp" type="image/webp"><img src="../assets/selective-communication/ship-access-team.jpg" loading="lazy" alt="The shipped Manage file access dialog with multiple participants: two clients and two team members, each with their own visibility toggle; the company owner's access locked on while a moderator can be toggled" style="width:100%;display:block"></picture></div>
+      <p class="cap">SHIPPED: Manage file access with two clients and two team members. One toggle per person; owners, admins, and super admins always keep access.</p>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">What shipped</p>
+      <h2 class="hl">The same recipient control on desktop and on mobile</h2>
+      <p class="body">Selective sending across the message feed and file sharing, with authentication for sensitive files and per-participant visibility across the workspace, rolled out to all members.</p>
       <div class="xfade" style="aspect-ratio:1600/960" role="img" aria-label="The Manage file access dialog before and after sharing: a cursor clicks Publish file on a draft, and the dialog switches to the shared state where the file is live in the client portal.">
         <picture><source srcset="../assets/selective-communication/ship-access-before.webp" type="image/webp"><img src="../assets/selective-communication/ship-access-before.jpg" loading="lazy" alt="" width="1600" height="960"></picture>
         <picture class="xf-b"><source srcset="../assets/selective-communication/ship-access-after.webp" type="image/webp"><img src="../assets/selective-communication/ship-access-after.jpg" loading="lazy" alt="" width="1600" height="960"></picture>
         <span class="xf-press" aria-hidden="true"></span>
         <span class="xf-cursor" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 2 L3 20 L8 15.4 L11.5 22 L14.6 20.4 L11.1 14 L17.6 14 Z" fill="#fbfbf9" stroke="#121210" stroke-width="1.5" stroke-linejoin="round"></path></svg></span>
       </div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 30px">SHIPPED, FILE ACCESS: the same dialog before and after publishing. A draft isn't visible to anyone yet; once shared, the file is live in the client portal.</p>
-
-      <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px"><picture style="width:100%;display:block"><source srcset="../assets/selective-communication/ship-access-team.webp" type="image/webp"><img src="../assets/selective-communication/ship-access-team.jpg" loading="lazy" alt="The shipped Manage file access dialog with multiple participants: two clients and two team members, each with their own visibility toggle; the company owner's access locked on while a moderator can be toggled" style="width:100%;display:block"></picture></div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 30px">SHIPPED, TEAMS: per-participant visibility, one toggle per person, while owners, admins, and super admins always keep access.</p>
-
+      <p class="cap" style="margin-bottom:36px">SHIPPED, FILE ACCESS: the same dialog before and after publishing. A draft isn't visible to anyone yet; once shared, the file is live in the client portal.</p>
       <div class="ship-stage">
         <div class="ship-phone" role="img" aria-label="Mobile walkthrough of sending a feed message: the project feed, the empty composer, adding a client from contacts, back to the composer, then choosing exactly which recipients get the email.">
           <div class="ship-track ship-track-5">
@@ -334,13 +381,19 @@
           </div>
         </div>
       </div>
-      <p class="cap" style="font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#717684;margin:12px 2px 0">SHIPPED, MOBILE: the full loop on the phone. Sending a feed message to chosen recipients (left) and sharing a file with per-participant access (right).</p>
+      <p class="cap">SHIPPED, MOBILE: sending a feed message to chosen recipients (left) and sharing a file with per-participant access (right).</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Outcome</p>
-      <p style="font:400 18px/1.75 'General Sans',sans-serif;color:#3a3a34;margin:0">Shipped selective sending across the message feed and file sharing, with authentication for sensitive files and per-participant visibility across the workspace, and rolled out to all members. In pre-launch testing all four core tasks cleared an 80% success rate, and after launch adoption concentrated exactly where the problem lived: among members who run projects with more than one client, 37% of feed messages and 36% of shared files now go out selectively, rather than to everyone by default.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:24px 40px;border-top:1px solid #14141212;margin-top:30px;padding-top:28px"><div><span style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em;">37%</span><span style="font:400 13px/1.4 'General Sans',sans-serif;color:#8a8a82">of feed messages from members with 2+ clients sent selectively</span></div><div><span style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em;">10%</span><span style="font:400 13px/1.4 'General Sans',sans-serif;color:#8a8a82">of all accounts have used selective communication</span></div><div><span style="font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:36px;line-height:1;display:block;letter-spacing:-.02em;">6%</span><span style="font:400 13px/1.4 'General Sans',sans-serif;color:#8a8a82">of all feed messages now sent selectively</span></div></div>
+      <h2 class="hl">Adoption concentrated where the problem lived: members with more than one client</h2>
+      <p class="body">In pre-launch testing all four core tasks cleared an 80% success rate. After launch, among members who run projects with more than one client, 37% of feed messages and 36% of shared files now go out selectively, rather than to everyone by default.</p>
+      <div class="stats">
+        <div><span class="n">37%</span><span class="d">of feed messages from members with 2+ clients sent selectively</span></div>
+        <div><span class="n">36%</span><span class="d">of shared files from the same members sent selectively</span></div>
+        <div><span class="n">10%</span><span class="d">of all accounts have used selective communication</span></div>
+        <div><span class="n">6%</span><span class="d">of all feed messages now sent selectively</span></div>
+      </div>
     </div>
   </section>
 
@@ -514,6 +567,14 @@
   }
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
   scan();
+})();
+</script>
+<script>
+/* Deep links to a decision (#d1, #d2...): the x-dc renderer builds the page after load, so jump once the rendered target (data-dc-tpl) exists. */
+(function(){
+  var h=decodeURIComponent(location.hash.slice(1)),n=0;
+  if(!h)return;
+  (function go(){var el=document.getElementById(h);if(el&&el.hasAttribute("data-dc-tpl")){el.scrollIntoView({behavior:"instant"});return;}if(n++<50)setTimeout(go,100);})();
 })();
 </script>
 </body>
