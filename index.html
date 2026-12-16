@@ -27,10 +27,13 @@
 <helmet data-dc-atomics="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&amp;family=Montserrat:ital,wght@0,100..900;1,100..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,401&display=swap" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
-  body{margin:0;background:#fbfbf9;color:#121210;font-family:'Montserrat',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{margin:0;background:#fbfbf9;color:#121210;font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   ::selection{background:#12121012}
   a{color:inherit}
   .wrap{max-width:900px;margin:0 auto;padding:0 28px}
@@ -38,7 +41,7 @@
   .navlink:hover{color:#121210}
   .label{font:400 13.5px/1 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:#717684;margin:0}
   .heroname{display:flex;align-items:center;gap:16px}
-  .heroname h1{font:500 clamp(40px,9vw,67.5px)/1.1 'Montserrat',sans-serif;letter-spacing:-.015em;color:#20211e;margin:0}
+  .heroname h1{font:500 clamp(40px,9vw,67.5px)/1.1 'General Sans',sans-serif;letter-spacing:-.015em;color:#20211e;margin:0}
   .heroname h1 img{display:block;width:min(380px,calc(100vw - 176px));height:auto}
   .heroname .photo{width:120px;height:120px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#f1f0ea}
   .chips{display:flex;flex-wrap:wrap;gap:12px 24px;margin:22px 0 0}
@@ -71,11 +74,11 @@
   .wsoon .wbadge{display:none;position:absolute;top:12px;left:12px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#fbfbf9;background:#121210;border-radius:2px;padding:6px 8px;pointer-events:none}
   @media (hover:none){.wsoon .wover{display:none}.wsoon .wbadge{display:block}}
   .wmeta{font:400 13px/1.4 'IBM Plex Mono',monospace;color:#717684;margin:4px 0 0}
-  .wout{font:400 16px/1.5 'Montserrat',sans-serif;color:#5f5f58;margin:8px 0 0;max-width:800px}
+  .wout{font:400 16px/1.5 'General Sans',sans-serif;color:#5f5f58;margin:8px 0 0;max-width:800px}
   .wimg{display:block;width:800px;max-width:100%;height:auto;margin-top:18px;border-radius:4px;box-shadow:0 1px 19.4px #0000001f;transform-origin:left center;transition:box-shadow .3s var(--ease),transform .3s var(--ease)}
   .wimg:hover{box-shadow:0 4px 28px #0000002e}
   @media (prefers-reduced-motion:no-preference){.wimg:hover{transform:scale(1.02)}}
-  .bio p{font:400 16px/1.625 'Montserrat',sans-serif;color:#393a36;margin:0 0 30px}
+  .bio p{font:400 16px/1.625 'General Sans',sans-serif;color:#393a36;margin:0 0 30px}
   .bio p:last-child{margin:0}
   .biolink{text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;transition:color .15s}
   .biolink span{text-underline-offset:3px;text-decoration-thickness:1px}
@@ -86,17 +89,17 @@
   .fact{padding:0 0 24px;margin:0 0 18px;border-bottom:1px solid #e9eae6}
   .fact.last{border-bottom:0;margin:0}
   .fact .label{display:block;margin-bottom:8px}
-  .fact span+span{font:400 16px/1.5 'Montserrat',sans-serif;color:#20211e}
+  .fact span+span{font:400 16px/1.5 'General Sans',sans-serif;color:#20211e}
   .caps{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
-  .caps span{font:400 13.5px/1 'Montserrat',sans-serif;color:#70716a;border:1px solid #d6d7d1;border-radius:30px;padding:5px 13px}
-  .contactbtn{display:inline-flex;align-items:center;gap:5px;font:400 15px/1 'Montserrat',sans-serif;color:#f3f3ef;text-decoration:none;border:1px solid #e8e8e8;border-radius:2px;padding:0 20px;height:43px;transition:background-color .2s var(--ease)}
+  .caps span{font:400 13.5px/1 'General Sans',sans-serif;color:#70716a;border:1px solid #d6d7d1;border-radius:30px;padding:5px 13px}
+  .contactbtn{display:inline-flex;align-items:center;gap:5px;font:400 15px/1 'General Sans',sans-serif;color:#f3f3ef;text-decoration:none;border:1px solid #e8e8e8;border-radius:2px;padding:0 20px;height:43px;transition:background-color .2s var(--ease)}
   .contactbtn:hover{background-color:#ffffff1f}
   .contactbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
   #contact{background-color:#11120f;background-image:linear-gradient(#0009,#0009),url(assets/home/contact-bg.jpg);background-image:linear-gradient(#0009,#0009),image-set(url(assets/home/contact-bg.webp) type('image/webp'),url(assets/home/contact-bg.jpg) type('image/jpeg'));background-size:cover;background-position:center 35%}
   .about{display:grid;grid-template-columns:minmax(0,540px) 328px;justify-content:space-between;align-items:center;gap:32px;padding-top:28px}
   .about figure{margin:0;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
   .about figure img{display:block;width:328px;max-width:100%;height:auto;border-radius:4px}
-  .about figcaption{font:400 16px/26px 'Montserrat',sans-serif;color:#393a36}
+  .about figcaption{font:400 16px/26px 'General Sans',sans-serif;color:#393a36}
   .about figcaption .biolink span{text-decoration:underline}
   @media (max-width:760px){.about{grid-template-columns:1fr;gap:40px}.about figure{align-items:flex-start}}
   .contactbtn .copyico{margin-left:3px;opacity:0;transition:opacity .2s var(--ease)}
@@ -144,7 +147,7 @@
 <div style="background:{{ bgColor }};min-height:100vh">
 <nav class="topnav" style="position:sticky;top:0;z-index:50;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid #14141216;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 34px;height:60px">
   <a href="#top" style="font:600 16px/1 'Merriweather',Georgia,serif;letter-spacing:-.01em;text-decoration:none;color:#121210">Avia Eyal</a>
-  <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'Montserrat',sans-serif;color:#5f5f58">
+  <div class="navlinks" style="display:flex;gap:26px;align-items:center;font:500 13px/1 'General Sans',sans-serif;color:#5f5f58">
     <a href="#top" class="navlink">Work</a>
     <a href="#about" class="navlink">About</a>
     <a href="#contact" class="navlink">Contact</a>
@@ -158,8 +161,8 @@
       <div class="photo"><picture style="width:100%;height:100%;display:block"><source srcset="assets/photo/avia-eyal.webp" type="image/webp"><img src="assets/photo/avia-eyal.jpg" fetchpriority="high" alt="Portrait of Avia Eyal" style="width:100%;height:100%;object-fit:cover;display:block"></picture></div>
       <h1><img src="assets/lettering/hi-im-avia.webp" width="760" height="121" alt="Hi! I’m Avia" fetchpriority="high"></h1>
     </div>
-    <p style="font:400 16px/1.625 'Montserrat',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">I'm a senior product designer with over a decade in tech, mostly in B2B SaaS, and about five years in product design. My path into design was a bit unconventional: before that, I spent years as a QA and automation engineer, which gives me a multidimensional perspective on products.</p>
-    <p style="font:400 16px/1.625 'Montserrat',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">Illustration is also a big part of who I am, and it supports my product design work.</p>
+    <p style="font:400 16px/1.625 'General Sans',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">I'm a senior product designer with over a decade in tech, mostly in B2B SaaS, and about five years in product design. My path into design was a bit unconventional: before that, I spent years as a QA and automation engineer, which gives me a multidimensional perspective on products.</p>
+    <p style="font:400 16px/1.625 'General Sans',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">Illustration is also a big part of who I am, and it supports my product design work.</p>
     <div class="chips">
       <a href="mailto:aviaeyal@gmail.com" class="chip" data-copy-email>Email<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" style="margin-top:-1px"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></a>
       <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="chip">LinkedIn<span aria-hidden="true">↗</span></a>
