@@ -40,15 +40,18 @@
   .navlink{text-decoration:none;padding:15px 0;transition:color .2s var(--ease)}
   .navlink:hover{color:#121210}
   .label{font:400 13.5px/1 'IBM Plex Mono',monospace;letter-spacing:.03em;text-transform:uppercase;color:#717684;margin:0}
-  .heroname{display:flex;align-items:center;gap:16px}
-  .heroname h1{font:500 clamp(40px,9vw,67.5px)/1.1 'General Sans',sans-serif;letter-spacing:-.015em;color:#20211e;margin:0}
-  .heroname h1 img{display:block;width:min(380px,calc(100vw - 176px));height:auto}
-  .heroname .photo{width:120px;height:120px;border-radius:50%;overflow:hidden;flex-shrink:0;background:#f1f0ea}
-  .chips{display:flex;flex-wrap:wrap;gap:12px 24px;margin:22px 0 0}
-  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 0 3px;border-bottom:1px solid #12121033;font:500 14px/1 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#121210;text-decoration:none;transition:border-color .2s var(--ease)}
-  .chip:hover{border-bottom-color:#121210}
-  .chip span{font-size:12px;transition:transform .2s var(--ease)}
-  .chip:hover span{transform:translate(1px,-1px)}
+  .intro{display:flex;align-items:center;gap:26px}
+  .polaroid{flex:none;width:136px;height:216px;display:block}
+  .polaroid img{width:100%;height:100%;object-fit:cover;display:block}
+  .introtext{flex:1;min-width:0}
+  .introtext h1{margin:0 0 12px}
+  .introtext h1 img{display:block;width:min(290px,100%);height:auto}
+  .introtext p{font:400 16px/26px 'General Sans',sans-serif;color:#70716a;margin:0;max-width:603px}
+  .chips{display:flex;flex-wrap:wrap;gap:12px 24px;margin:16px 0 0}
+  .chip{display:inline-flex;align-items:center;gap:7px;padding:0 0 1px;border-bottom:1px solid #cacaca;font:500 14px/18px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:#131416;text-decoration:none;transition:border-color .2s var(--ease)}
+  .chip:hover{border-bottom-color:#131416}
+  .chip img{display:block;transition:transform .2s var(--ease)}
+  .chip:hover img.arr{transform:translate(1px,-1px)}
   .chip:focus-visible{outline:2px solid #121210;outline-offset:3px}
   .wrow{display:block;padding:20px 0 24px;border-bottom:1px solid #e9eae6}
   .wrow h2{margin:0}
@@ -111,9 +114,7 @@
     .navlinks{gap:20px!important}
   }
   @media (max-width:560px){
-    .heroname .photo{width:88px;height:88px}
-    .heroname{flex-direction:column;align-items:flex-start;gap:20px}
-    .heroname h1 img{width:min(380px,100%)}
+    .intro{flex-direction:column;align-items:flex-start;gap:24px}
     .facts{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}
     .fact.last{border-bottom:1px solid #e9eae6;margin:0 0 18px}
     .facts>div:last-child .fact.last{border-bottom:0;margin:0}
@@ -157,17 +158,19 @@
 
   <!-- HEADER -->
   <header style="padding:80px 0 0">
-    <div class="heroname">
-      <div class="photo"><picture style="width:100%;height:100%;display:block"><source srcset="assets/photo/avia-eyal.webp" type="image/webp"><img src="assets/photo/avia-eyal.jpg" fetchpriority="high" alt="Portrait of Avia Eyal" style="width:100%;height:100%;object-fit:cover;display:block"></picture></div>
-      <h1><img src="assets/lettering/hi-im-avia.webp" width="760" height="121" alt="Hi! I’m Avia" fetchpriority="high"></h1>
+    <div class="intro">
+      <picture class="polaroid"><source srcset="assets/photo/avia-polaroid.webp" type="image/webp"><img src="assets/photo/avia-polaroid.jpg" width="408" height="648" fetchpriority="high" alt="Instant photo of Avia painting at a table by a large window"></picture>
+      <div class="introtext">
+        <h1><img src="assets/lettering/hi-im-avia.webp" width="760" height="121" alt="Hi! I’m Avia" fetchpriority="high"></h1>
+        <p>I'm a senior product designer with over a decade in tech, mostly in B2B SaaS, and about five years in product design. My path into design was a bit unconventional: before that, I spent years as a QA and automation engineer, which gives me a multidimensional perspective on products.</p>
+        <p>Illustration is also a big part of who I am, and it supports my product design work.</p>
+      </div>
     </div>
-    <p style="font:400 16px/1.625 'General Sans',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">I'm a senior product designer with over a decade in tech, mostly in B2B SaaS, and about five years in product design. My path into design was a bit unconventional: before that, I spent years as a QA and automation engineer, which gives me a multidimensional perspective on products.</p>
-    <p style="font:400 16px/1.625 'General Sans',sans-serif;color:#70716a;margin:12px 0 0;max-width:680px">Illustration is also a big part of who I am, and it supports my product design work.</p>
     <div class="chips">
-      <a href="mailto:aviaeyal@gmail.com" class="chip" data-copy-email>Email<svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" style="margin-top:-1px"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg></a>
-      <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="chip">LinkedIn<span aria-hidden="true">↗</span></a>
-      <a href="avia-eyal-cv.pdf?v=20261129" target="_blank" rel="noopener" class="chip">Resume<span aria-hidden="true">↗</span></a>
-      <a href="https://instagram.com/aviaeyal" target="_blank" rel="noopener" class="chip">Instagram<span aria-hidden="true">↗</span></a>
+      <a href="mailto:aviaeyal@gmail.com" class="chip" data-copy-email>Email<img src="assets/home/icon-copy.svg" width="13" height="14" alt=""></a>
+      <a href="https://www.linkedin.com/in/avia-eyal-417225107" target="_blank" rel="noopener" class="chip">LinkedIn<img class="arr" src="assets/home/icon-arrow.svg" width="8" height="10" alt=""></a>
+      <a href="avia-eyal-cv.pdf?v=20261129" target="_blank" rel="noopener" class="chip">Resume<img class="arr" src="assets/home/icon-arrow.svg" width="8" height="10" alt=""></a>
+      <a href="https://instagram.com/aviaeyal" target="_blank" rel="noopener" class="chip">Instagram<img class="arr" src="assets/home/icon-arrow.svg" width="8" height="10" alt=""></a>
     </div>
   </header>
 
