@@ -29,6 +29,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,401&display=swap" rel="stylesheet">
 <link href="../assets/tldr.css?v=20261215" rel="stylesheet">
 <link href="../assets/case.css?v=20261216b" rel="stylesheet">
+<link href="../assets/story.css?v=20261216" rel="stylesheet">
 <style>
   html{scroll-behavior:smooth;--ease:cubic-bezier(.16,1,.3,1)}
   body{margin:0;background:#fbfbf9;color:#121210;font-family:'General Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -101,6 +102,19 @@
   .fig .crop picture,.fig .crop img{width:100%;height:100%;object-fit:cover;object-position:top left}
   .lb-hero{max-width:800px;overflow:hidden;border:1px solid #e8e8e8;border-radius:8px}
   .lb-hero img{display:block;width:100%;height:auto}
+  /* Scenario crops are small details: show them at their natural size, centred on a light ground. */
+  .scn .fig{justify-content:center;background:#f4f4f1;padding:16px;min-height:0}
+  .scn .fig picture{width:auto}
+  .scn .fig img{width:auto;max-width:100%;border-radius:4px;box-shadow:0 1px 3px #1212101f}
+  .tbl.c4 .r{grid-template-columns:1fr 2.2fr .9fr .9fr}
+  .tbl.c4 .r span:nth-child(3){color:#5f5f58}
+  .tbl.c4 i{display:none;font-style:normal}
+  @media (max-width:600px){
+    .tbl.c4 .r.h{display:none}
+    .tbl.c4 .r{grid-template-columns:1fr 1fr;gap:6px 16px}
+    .tbl.c4 .r span:nth-child(1),.tbl.c4 .r span:nth-child(2){grid-column:1 / -1}
+    .tbl.c4 i{display:inline;color:#717684}
+  }
 </style>
 </helmet>
 <div>
@@ -138,6 +152,15 @@
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Nov 2025 – Jul 2026</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Discovery → Ship</span></div>
     </div>
+    <div class="mypart">
+      <span>MY PART</span>
+      <ul>
+        <li>Prototyped three editing models and concept-tested them with 19 participants</li>
+        <li>Wrote the ground rules for a second editor next to the full builder, with the PM</li>
+        <li>Designed the lean editor for invoices, contracts and proposals, shipped in two A/B tests</li>
+        <li>Proposed the two explanations for the flat result</li>
+      </ul>
+    </div>
     <div class="tldr">
       <h2 class="tldr-h">TL;DR</h2>
       <div class="tldr-ba">
@@ -157,8 +180,20 @@
       </div>
     </div>
 
+    <nav class="keydec" aria-label="Key decisions">
+      <p>KEY DECISIONS</p>
+      <ol>
+        <li><a href="#d1"><span class="kn">01 · EDITING MODEL</span><span class="kt">Edit on the invoice itself</span><span class="kd">Inline beat a form and a wizard. 9 of 14 ranked the wizard last.</span></a></li>
+        <li><a href="#d2"><span class="kn">02 · SCOPE</span><span class="kt">Lean only for files it could handle</span><span class="kd">Everything else opened the full builder. The way out was one-way, so it asked first.</span></a></li>
+        <li><a href="#d3"><span class="kn">03 · LAYOUT</span><span class="kt">Each action in exactly one place</span><span class="kd">If the client will see it, you edit it on the invoice.</span></a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div style="padding:52px 0">
       <p class="label">Context</p>
+      <h2 class="hl">A flexible document builder got in the way of a new user’s first invoice</h2>
       <p class="body">HoneyBook’s Smart Files are a flexible document builder: one file can combine an invoice, a contract, a questionnaire and a payment page, laid out across pages and blocks. That flexibility works for established businesses with their own templates. For someone in the first days of a free trial who just wants to bill a client, it got in the way.</p>
       <p class="body">Smart Files activated 10–15% lower than the legacy files they replaced, and in usability tests 6 of 8 users failed or struggled with basic tasks like renaming, saving and sending. Three problems kept coming up:</p>
       <div class="body"><ul>
@@ -166,84 +201,136 @@
         <li>A multi-page builder with blocks and nested settings, even for a one-page invoice.</li>
         <li>Settings that don’t show on the invoice itself, like sales tax, were hard to find.</li>
       </ul></div>
-      <div class="fig zoom"><span class="figbar">Old design</span><div class="crop" style="aspect-ratio:679/392"><picture><source srcset="../assets/lean-builder/smart-file-builder-before.webp" type="image/webp"><img src="../assets/lean-builder/smart-file-builder-before.jpg" loading="lazy" width="1600" height="925" alt="Before: a new invoice opened in the full Smart File builder, with a page navigator, a theme editor and a Next button between pages"></picture></div></div>
-      <p class="cap">BEFORE: creating an invoice opened the full Smart File builder, with pages, a theme editor and a Next button between pages.</p>
-      <div class="fig zoom" style="margin-top:36px"><span class="figbar">New design</span><div class="crop" style="aspect-ratio:679/392"><picture><source srcset="../assets/lean-builder/lean-invoice-after.webp" type="image/webp"><img src="../assets/lean-builder/lean-invoice-after.jpg" loading="lazy" width="1600" height="1830" alt="After: a new invoice opened in the minimal editor, with only the invoice and its settings cards"></picture></div></div>
-      <p class="cap">AFTER: creating an invoice opened a minimal editor, with editing tools only for the invoice itself.</p>
+      <p class="body">Take one of the tasks from the concept test below: add 8.75% sales tax to an invoice.</p>
+      <div class="scn">
+        <figure><div class="fig zoom"><picture><source srcset="../assets/lean-builder/scenario-tax-before.webp" type="image/webp"><img src="../assets/lean-builder/scenario-tax-before.jpg" loading="lazy" width="288" height="360" alt="Before: the Smart File builder's Invoice settings panel, with Reuse an invoice from a template, Tax details, Service charge details and Payment options, none of them on the invoice itself"></picture></div><figcaption><b>BEFORE</b>Sales tax sat under “Tax details” in a settings panel beside the page, off the invoice.</figcaption></figure>
+        <figure><div class="fig zoom"><picture><source srcset="../assets/lean-builder/scenario-tax-after.webp" type="image/webp"><img src="../assets/lean-builder/scenario-tax-after.jpg" loading="lazy" width="375" height="229" alt="After: the bottom of the lean invoice, with Subtotal, a Tax line set to 8.75%, Add tax and Add discount links, and the Total"></picture></div><figcaption><b>AFTER</b>Tax sits on the invoice, under the subtotal.</figcaption></figure>
+      </div>
+      <details class="more col">
+        <summary>The full before and after screenshots</summary>
+        <div class="in">
+          <div class="fig zoom"><span class="figbar">Old design</span><picture><source srcset="../assets/lean-builder/smart-file-builder-before.webp" type="image/webp"><img src="../assets/lean-builder/smart-file-builder-before.jpg" loading="lazy" width="1600" height="925" alt="Before: a new invoice opened in the full Smart File builder, with a page navigator, a theme editor and a Next button between pages"></picture></div>
+          <p class="cap">BEFORE: creating an invoice opened the full Smart File builder, with pages, a theme editor and a Next button between pages.</p>
+          <div class="fig zoom" style="margin-top:24px"><span class="figbar">New design</span><picture><source srcset="../assets/lean-builder/lean-invoice-after.webp" type="image/webp"><img src="../assets/lean-builder/lean-invoice-after.jpg" loading="lazy" width="1600" height="1830" alt="After: a new invoice opened in the minimal editor, with only the invoice and its settings cards"></picture></div>
+          <p class="cap">AFTER: creating an invoice opened a minimal editor, with editing tools only for the invoice itself.</p>
+        </div>
+      </details>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Data &amp; insights</p>
+      <h2 class="hl">Most new users came to send one file, and it was usually one page</h2>
       <p class="body">What new users came to do was simple. That made the bet look safe: build an editor for the one file most people send first.</p>
       <div class="stats">
         <div><span class="n">70%</span><span class="d">of new trial users join to send an invoice or a contract</span></div>
         <div><span class="n">80%</span><span class="d">of Smart Files sent by trial users are a single page</span></div>
         <div><span class="n">70%</span><span class="d">contain a single action, like one invoice</span></div>
       </div>
-      <p class="body" style="margin-top:30px">We also wrote down the main risk: HoneyBook is a premium product. If a simpler editor couldn’t produce something that impressed a client, it might fix usability and still make the product feel less worth paying for.</p>
+      <p class="method col">From the project brief, Nov 2025 (HoneyBook product data; the period isn’t stated in the brief).</p>
+      <dl class="dfacts col" style="margin-top:32px">
+        <dt>The risk</dt><dd>We also wrote down the main risk: HoneyBook is a premium product. If a simpler editor couldn’t produce something that impressed a client, it might fix usability and still <b>make the product feel less worth paying for</b>.</dd>
+      </dl>
     </div>
 
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Research</p>
+    <div id="d1" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 01 · Editing model</p>
+      <h2 class="hl">Edit directly on the invoice: inline beat a form and a wizard</h2>
       <p class="body">Before designing the editor, I wanted to know which kind of editing people expected. I prototyped three ways to create the same invoice and asked 19 participants to do three tasks in each: add a service, add 8.75% sales tax, and accept credit cards only.</p>
-      <div class="body"><ul>
-        <li>Inline: edit directly on the invoice, with off-page settings in a side panel.</li>
-        <li>Form: fill in every field top to bottom, without seeing the final invoice.</li>
-        <li>Wizard: a multi-step flow, drilling into settings from a menu with a preview alongside. It was a recent experiment that wasn’t performing well, so it served as the baseline.</li>
-      </ul></div>
+      <dl class="dfacts col">
+        <dt>Inline</dt><dd>Edit directly on the invoice, with off-page settings in a side panel.</dd>
+        <dt>Form</dt><dd>Fill in every field top to bottom, without seeing the final invoice. <b>A strong second</b>: easy to follow, but people who had seen the other concepts disliked scrolling down to reach payment options.</dd>
+        <dt>Wizard</dt><dd>A multi-step flow, drilling into settings from a menu with a preview alongside. It was a recent experiment that wasn’t performing well, so it served as <b>the baseline</b>. Least preferred: nested menus and too many clicks, with sales tax hidden under Payment options › Tax details.</dd>
+      </dl>
       <div class="fig zoom"><span class="figbar">Concept test</span><picture><source srcset="../assets/lean-builder/concept-test-three-builders.webp" type="image/webp"><img src="../assets/lean-builder/concept-test-three-builders.jpg" loading="lazy" width="1600" height="675" alt="The three concepts side by side, labelled Inline, Form and Wizard (baseline), each showing the same invoice"></picture></div>
       <p class="cap">The three concepts we tested, inline, form and wizard, each with the same three tasks.</p>
-      <p class="body" style="margin-top:28px">Sales tax was the hardest task in every version. People looked for it next to the tax line under the subtotal, which is where the inline concept put it.</p>
+      <div class="pairs-h col" aria-hidden="true"><span>WHAT WE LEARNED</span><span>WHAT IT CHANGED</span></div>
+      <ul class="pairs col">
+        <li><p class="pf" style="margin:0"><b>7 of 14</b>participants preferred editing directly on the invoice. 9 of 14 ranked the wizard last.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Direction</span>In lean, you edit the invoice directly on the page.</p></li>
+        <li><p class="pf" style="margin:0"><b>Sales tax</b>was the hardest task in every version. People looked for it next to the tax line under the subtotal.</p><span class="pa" aria-hidden="true">→</span><p class="pi" style="margin:0"><span>Placement</span>That is where the inline concept put it, and where it sits in lean.</p></li>
+      </ul>
+      <p class="method col">Concept test, Nov 2025. 19 participants did the tasks; 7 saw the inline concept first and 12 saw the form first, and the wizard always came second, to reduce order effects. The preference ranking was reported out of 14.</p>
     </div>
 
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p style="font-family:'Merriweather',Georgia,serif;font-weight:500;font-size:clamp(24.5px,3.5vw,33px);line-height:1.28;letter-spacing:-.015em;color:#1a1a17;margin:0;max-width:634px">7 of 14 participants preferred editing directly on the invoice. 9 of 14 ranked the wizard last.</p>
-      <p style="font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#717684;margin:22px 0 0">CONCEPT TEST · NOV 2025</p>
-    </div>
-
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">The problem space</p>
+    <div id="d2" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 02 · Scope</p>
+      <h2 class="hl">A second editor next to the full builder, opening only for files it could handle</h2>
       <p class="body">Choosing inline was the easy part. The harder question was how a second, simpler editor could live next to the full builder. The PM and I wrote the ground rules together:</p>
-      <div class="body"><ul>
-        <li>Default to simple: pick the best option instead of asking.</li>
-        <li>Canvas first: settings live on the page, not in hidden menus.</li>
-        <li>Guide, don’t gate: anyone who needs more can convert to the full builder and keep everything they entered.</li>
-        <li>Look like a file editor, not a builder: fixed layouts over free-form ones.</li>
-      </ul></div>
-      <p class="body">Lean opened only for files it could handle: a blank invoice or contract, or a template with a single action. Everything else opened in the full builder. Converting was one-way, so the switch asked first.</p>
+      <dl class="dfacts col">
+        <dt>Default to simple</dt><dd>Pick the best option instead of asking.</dd>
+        <dt>Canvas first</dt><dd>Settings live on the page, not in hidden menus.</dd>
+        <dt>Guide, don’t gate</dt><dd>Anyone who needs more can convert to the full builder and keep everything they entered.</dd>
+        <dt>File editor, not builder</dt><dd>Fixed layouts over free-form ones.</dd>
+      </dl>
+      <dl class="dfacts col" style="margin-top:32px">
+        <dt>Opens in lean</dt><dd>A blank invoice or contract, or a template with a single action.</dd>
+        <dt>Opens in the full builder</dt><dd>Everything else.</dd>
+      </dl>
+      <dl class="dfacts col">
+        <dt>Accepted risk</dt><dd>Two separate editing experiences might confuse people. We accepted that, because most trialers come to send an invoice or a contract, and most Smart Files they send are one of the two.</dd>
+      </dl>
+      <p class="body">Converting was one-way, so the switch asked first.</p>
       <div class="fig zoom"><span class="figbar">Advanced editing</span><picture><source srcset="../assets/lean-builder/switch-to-advanced-editing.webp" type="image/webp"><img src="../assets/lean-builder/switch-to-advanced-editing.jpg" loading="lazy" width="1600" height="1006" alt="The lean editor dimmed behind a Switch to advanced editing dialog, which explains what the full builder unlocks, says the switch can’t be undone, and offers Cancel and Switch"></picture></div>
       <p class="cap">The way out: switching to advanced editing keeps the content, explains what it unlocks, and warns that it can’t be undone.</p>
+      <div class="dres col"><span class="n">216</span><p>accounts that started in lean and later opened the full builder sent nothing, in the first test. People who saw only lean sent at a higher rate than people who saw only the full builder (61.5% vs 53.3%); people who saw both sent far less (21.9%–39.1%).</p></div>
+      <p class="method col">Analysis of the first test, Feb 2026. This is the cost of the accepted risk above; the team called it “double exposure”.</p>
     </div>
 
-    <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Interface</p>
-      <p class="body">Inside the editor, one rule kept it simple: each action lives in exactly one place. If the client will see it, you edit it on the invoice: services, prices, tax and discounts. Invoice details, payment settings and design sit in the side panel. Nothing appears in both.<br>Most of the work after that was small calls.</p>
-      <div class="fig zoom"><span class="figbar">Lean invoice</span><div class="crop" style="aspect-ratio:678/239"><picture><source srcset="../assets/lean-builder/canvas-vs-settings.webp" type="image/webp"><img src="../assets/lean-builder/canvas-vs-settings.jpg" loading="lazy" width="1600" height="615" alt="The four side-panel settings cards shown closed and open on a teal board: invoice details, payment schedule for one-time and recurring invoices, payment settings and design"></picture></div></div>
+    <div id="d3" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 03 · Layout</p>
+      <h2 class="hl">Each action lives in exactly one place</h2>
+      <p class="body">Inside the editor, one rule kept it simple. If the client will see it, you edit it on the invoice: services, prices, tax and discounts. Invoice details, payment settings and design sit in the side panel. Nothing appears in both. Most of the work after that was small calls.</p>
+      <div class="fig anno zoom"><span class="figbar">Lean invoice</span><div class="crop" style="position:relative;aspect-ratio:1600/1300"><picture><source srcset="../assets/lean-builder/lean-invoice-after.webp" type="image/webp"><img src="../assets/lean-builder/lean-invoice-after.jpg" loading="lazy" width="1600" height="1830" alt="The lean invoice editor: GP Photography's invoice with a Social Media Management service line, subtotal, an 8.75% tax line and a payment plan on the page, and three cards in the side panel: Invoice details, Payment schedule and Payment settings"></picture><span class="pin" style="left:6.4%;top:54.1%" aria-hidden="true">1</span><span class="pin" style="left:44%;top:79.6%" aria-hidden="true">2</span><span class="pin" style="left:71.9%;top:12%" aria-hidden="true">3</span></div></div>
+      <ol class="anno-key">
+        <li><span aria-hidden="true">1</span><div><b>Services and prices</b>, edited on the invoice</div></li>
+        <li><span aria-hidden="true">2</span><div><b>Tax and discounts</b>, on the invoice under the subtotal</div></li>
+        <li><span aria-hidden="true">3</span><div><b>Side panel</b>: invoice details, payment schedule, payment settings</div></li>
+      </ol>
+      <div class="fig zoom" style="margin-top:36px"><span class="figbar">Settings cards</span><div class="crop" style="aspect-ratio:678/239"><picture><source srcset="../assets/lean-builder/canvas-vs-settings.webp" type="image/webp"><img src="../assets/lean-builder/canvas-vs-settings.jpg" loading="lazy" width="1600" height="615" alt="The four side-panel settings cards shown closed and open on a teal board: invoice details, payment schedule for one-time and recurring invoices, payment settings and design"></picture></div></div>
       <p class="cap">The four settings cards, closed and open: invoice details, payment schedule (one-time and recurring), payment settings and design.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Iterations</p>
-      <p class="body">We released in stages, as A/B tests for new trial users:</p>
-      <div class="body"><ul>
-        <li>December 2025: lean invoices.</li>
-        <li>Late December 2025: lean contracts, on the same rules.</li>
-        <li>January–February 2026: lean proposals, which combine an invoice, a contract and a payment page.</li>
-        <li>Late March 2026: version 2, with a company info block for branding, better templates, and fixes for people who found the first version “too lean.”</li>
-      </ul></div>
-      <div class="fig zoom"><span class="figbar">Lean contract</span><div class="crop" style="aspect-ratio:678/426"><picture><source srcset="../assets/lean-builder/lean-contract-editor.webp" type="image/webp"><img src="../assets/lean-builder/lean-contract-editor.jpg" loading="lazy" width="1600" height="1563" alt="The lean contract editor: a Brand Design Agreement edited on the page, with a text toolbar, smart fields and signature blocks"></picture></div></div>
-      <p class="cap">The lean contract editor: text, smart fields and signatures are all edited on the page.</p>
-      <div class="fig zoom" style="margin-top:36px"><span class="figbar">Lean proposal</span><div class="crop" style="aspect-ratio:678/604"><picture><source srcset="../assets/lean-builder/lean-proposal.webp" type="image/webp"><img src="../assets/lean-builder/lean-proposal.jpg" loading="lazy" width="1600" height="2758" alt="A new proposal in the lean editor: company info, an invoice, a contract and a payment plan stacked in one scrollable file, with the settings cards on the side"></picture></div></div>
-      <p class="cap">A proposal in the lean editor: invoice, contract and payment stacked as one scrollable file.</p>
+      <p class="label">What shipped</p>
+      <h2 class="hl">Released in stages as A/B tests: invoices, contracts, proposals, then a version 2</h2>
+      <dl class="dfacts col">
+        <dt>Dec 2025</dt><dd>Lean invoices.</dd>
+        <dt>Late Dec 2025</dt><dd>Lean contracts, on the same rules.</dd>
+        <dt>Jan–Feb 2026</dt><dd>Lean proposals, which combine an invoice, a contract and a payment page. Among files with more than one action, 57% combined an invoice and a contract.</dd>
+        <dt>Late Mar 2026</dt><dd>Version 2, with a company info block for branding, better templates, and fixes for people who found the first version “too lean.”</dd>
+      </dl>
+      <div class="vs">
+        <figure><div class="fig zoom"><span class="figbar">Lean contract</span><div class="crop" style="aspect-ratio:678/604"><picture><source srcset="../assets/lean-builder/lean-contract-editor.webp" type="image/webp"><img src="../assets/lean-builder/lean-contract-editor.jpg" loading="lazy" width="1600" height="1563" alt="The lean contract editor: a Brand Design Agreement edited on the page, with a text toolbar, smart fields and signature blocks"></picture></div></div><figcaption><b>CONTRACT</b>Text, smart fields and signatures are all edited on the page.</figcaption></figure>
+        <figure><div class="fig zoom"><span class="figbar">Lean proposal</span><div class="crop" style="aspect-ratio:678/604"><picture><source srcset="../assets/lean-builder/lean-proposal.webp" type="image/webp"><img src="../assets/lean-builder/lean-proposal.jpg" loading="lazy" width="1600" height="2758" alt="A new proposal in the lean editor: company info, an invoice, a contract and a payment plan stacked in one scrollable file, with the settings cards on the side"></picture></div></div><figcaption><b>PROPOSAL</b>Invoice, contract and payment stacked as one scrollable file.</figcaption></figure>
+      </div>
+    </div>
+
+    <div style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">The next question</p>
+      <h2 class="hl">Four ways to fix the relationship between the two editors</h2>
+      <p class="body">In March, while version 2 was being tested, I laid out four approaches to the relationship between lean and the full builder. Each one traded off two hypotheses we hadn’t tackled yet:</p>
+      <dl class="dfacts col">
+        <dt>Double exposure</dt><dd>Trialers who see both editors get confused. Switching from a document editor to a website builder feels like the product is broken.</dd>
+        <dt>Underwhelm</dt><dd>Trialers who only see lean think HoneyBook isn’t enough, especially at its price. This is the premium risk we wrote down at the start.</dd>
+      </dl>
+      <div class="tbl c4 col">
+        <div class="r h"><span>Approach</span><span>How it works</span><span>Double exposure</span><span>Underwhelm</span></div>
+        <div class="r"><span>By file type</span><span>Simple files open in lean, designed files in the full builder. The system decides, not the user.</span><span><i>Double exposure: </i>Low</span><span><i>Underwhelm: </i>Low–medium</span></div>
+        <div class="r"><span>By complexity</span><span>Every file type exists in both; the user or the template picks simple or designed.</span><span><i>Double exposure: </i>Medium</span><span><i>Underwhelm: </i>Low</span></div>
+        <div class="r"><span>Lean by default</span><span>Every file opens in lean; the full builder becomes an upgrade path.</span><span><i>Double exposure: </i>Low</span><span><i>Underwhelm: </i>Medium</span></div>
+        <div class="r"><span>Templates vs instances</span><span>Design a template once in the full builder, then fill and send every time in lean.</span><span><i>Double exposure: </i>Low</span><span><i>Underwhelm: </i>Low</span></div>
+      </div>
+      <p class="method col">From my strategy deck, Mar 26, 2026. The deck tied the choice to the test result; the test came out flat, and new trial users stopped getting lean.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">Outcome</p>
-      <p class="body">The second test ran for seven and a half weeks with about 5,800 new trial users in each group. Every top-line metric came out flat:</p>
+      <h2 class="hl">Every top-line metric came out flat, and new users no longer get lean</h2>
+      <p class="body">The second test, of version 2, ran for seven and a half weeks with about 5,800 new trial users in each group. Every top-line metric came out flat:</p>
       <div class="stats">
-        <div><span class="n">14.0%</span><span class="d">sent a file within 14 days, vs 13.9% in control</span></div>
-        <div><span class="n">2.30%</span><span class="d">activated within 30 days, vs 2.49% in control</span></div>
+        <div><span class="n">14.0%</span><span class="d">sent a file within 14 days, vs 13.9% in control · the primary metric</span></div>
+        <div><span class="n">2.30%</span><span class="d">activated within 30 days, vs 2.49% in control · the north-star metric</span></div>
       </div>
+      <p class="method col">Official test close, May 20, 2026. Reported as large enough to rule out a major lift; no significance test was reported for these two metrics.</p>
       <p class="body" style="margin-top:30px">In May 2026 the test closed to new users. In July the decision was recorded: new trial users no longer get lean, and people who already have it keep it.</p>
     </div>
 
@@ -254,18 +341,29 @@
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">What the data hid</p>
+      <h2 class="hl">People sent sooner on their first try, and fewer kept going</h2>
       <p class="body">With lean, people sent sooner and on their first try. 70% of senders sent the first file they created, compared with 47% in control, after 25 hours on average instead of 44. But fewer kept going: only 37% of lean-only users made a second file, compared with 50% in control, and people who reach later files are the ones most likely to convert.</p>
       <div class="stats">
         <div><span class="n">+39%</span><span class="d">sent on the first file they created (193 vs 139)</span></div>
         <div><span class="n">−47%</span><span class="d">sent on a later file (83 vs 156)</span></div>
         <div><span class="n">25h</span><span class="d">average from first file to first send, vs 44h in control</span></div>
       </div>
-      <p class="body" style="margin-top:30px">The average also hid opposite results by business type. Marketing agencies and consultants, whose files are simple, sent more with lean. Event planners, interior designers and web designers, who rely on questionnaires and multi-part files that lean couldn’t make, sent less. Only the consultants’ gain was statistically significant; the other segments were smaller and directional.</p>
-      <p class="body">A separate study found one more gap: 11 of 16 participants expected a “proposal” to be a written pitch, not an invoice and contract bundled together.</p>
+      <p class="method col">The team’s analysis of version 2, Apr 30, 2026: desktop trial users who started between Mar 29 and Apr 28, 2026. Counts are senders; no significance test was reported for them.</p>
+      <p class="body" style="margin-top:30px">The average also hid opposite results by business type:</p>
+      <dl class="dfacts col">
+        <dt>Sent more</dt><dd>Marketing agencies and consultants, whose files are simple. <b>Only the consultants’ gain was statistically significant</b> (p≈0.03).</dd>
+        <dt>Sent less</dt><dd>Event planners, interior designers and web designers, who rely on questionnaires and multi-part files that lean couldn’t make. Smaller and directional.</dd>
+      </dl>
+      <dl class="dfacts col">
+        <dt>Two kinds of user</dt><dd>Interviews with 14 members in the test (May 2026) found no single missing feature behind not sending. Instead, two groups: <b>speed-oriented</b> people who wanted it sent fast, and <b>customization-oriented</b> people who needed it to look like their brand first.</dd>
+        <dt>“Proposal”</dt><dd>A separate study found one more gap: 11 of 16 participants expected a “proposal” to be a written pitch, not an invoice and contract bundled together. That finding was a driver to keep developing image and text blocks, so people could use them in a proposal file.</dd>
+      </dl>
+      <p class="method col">Unmoderated think-aloud study, Apr 2026: 9 people who abandoned a lean file and 7 who switched to the full builder.</p>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
       <p class="label">What I learned</p>
+      <h2 class="hl">Measure each step of a flow, not only whether people reach the end</h2>
       <p class="body">When early results showed no lift, a proper analysis was needed before we moved on.<br>I came up with two possible explanations: switching between two editors disoriented people, and using only the simpler editor made HoneyBook look less capable. The data supported the first: people who started in lean and later moved to the full builder sent less than anyone else. The second was never tested. The test closed before that research could run, and the team moved on to other priorities.</p>
       <p class="body">What I’d take into the next project: measure each step of a flow, not only whether people reach the end. A faster first send was not enough to judge success in a product people learn by trial and error. How many files people went on to make might have been a better signal.<br>I also learned that the optimal file editor is not the same for everyone. Some people wanted speed, others wanted the file to look like their brand. Sometimes choosing one approach does not serve everyone.</p>
     </div>
@@ -441,6 +539,14 @@
   }
   new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
   scan();
+})();
+</script>
+<script>
+/* Deep links to a decision (#d1, #d2...): the x-dc renderer builds the page after load, so jump once the rendered target (data-dc-tpl) exists. */
+(function(){
+  var h=decodeURIComponent(location.hash.slice(1)),n=0;
+  if(!h)return;
+  (function go(){var el=document.getElementById(h);if(el&&el.hasAttribute("data-dc-tpl")){el.scrollIntoView({behavior:"instant"});return;}if(n++<50)setTimeout(go,100);})();
 })();
 </script>
 </body>
