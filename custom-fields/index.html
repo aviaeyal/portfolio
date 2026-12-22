@@ -127,7 +127,7 @@
 
   <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div class="rolegrid" style="padding:52px 0 40px;display:grid;gap:20px">
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">End-to-end product design</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Sole product designer</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">PM · engineering · research</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">2023</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Scoping → ship</span></div>
@@ -137,7 +137,9 @@
       <ul>
         <li>Designed a new contact fields modal, and redesigned the project fields modal</li>
         <li>Added typed custom fields, and control over what clients see</li>
-        <li>Scoped the MVP to five field types</li>
+        <li>Scoped the MVP to five field types, and cut a per-project-type layer</li>
+        <li>Kept field management in one place, so a field is never a one-off</li>
+        <li>Set the rules for renaming, locking and deleting fields, so client data never breaks</li>
       </ul>
     </div>
     <div class="tldr">
@@ -163,8 +165,9 @@
       <p>KEY DECISIONS</p>
       <ol>
         <li><a href="#d1"><span class="kn">01 · SCOPE</span><span class="kt">Five field types first, select lists in V2</span><span class="kd">Lists needed their own management, which would have doubled the dev effort.</span></a></li>
-        <li><a href="#d2"><span class="kn">02 · VISIBILITY</span><span class="kt">Ask about visibility only where clients can see</span><span class="kd">Project fields get a visible / not visible split. Contact fields don't.</span></a></li>
-        <li><a href="#d3"><span class="kn">03 · DATA RULES</span><span class="kt">Rules for after a field is created</span><span class="kd">Rename, type lock and delete, designed so client data doesn't break.</span></a></li>
+        <li><a href="#d2"><span class="kn">02 · SIMPLICITY</span><span class="kt">Fields per project type, cut</span><span class="kd">Requested, but held back until feedback asked for it.</span></a></li>
+        <li><a href="#d3"><span class="kn">03 · VISIBILITY</span><span class="kt">Ask about visibility only where clients can see</span><span class="kd">Project fields get a visible / not visible split. Contact fields don't.</span></a></li>
+        <li><a href="#d4"><span class="kn">04 · ONE PLACE</span><span class="kt">If you add a field, it's everywhere</span><span class="kd">Fields are managed in the modal only, never as a one-off.</span></a></li>
       </ol>
     </nav>
   </section>
@@ -209,7 +212,6 @@
       <p class="label">Framing the scope</p>
       <h2 class="hl">A large surface: two record types, 25 fields each, used across contracts, emails and questionnaires</h2>
       <p class="body">The scope included custom fields on projects and contacts, up to 25 per entity, each with a name and a type. We chose 25 after reviewing how many fields users already had, counting only repeating fields, and planned to track usage after release and adjust. Fields can be used as smart fields in contracts, text blocks and emails, and filled in automatically from a questionnaire. That is a large surface, so the first job was deciding what the first release had to contain to be useful, and what could wait.</p>
-      <p class="body">Managing fields is an admin job. Creating, renaming and deleting fields sits behind admin permissions in company settings, not inside each project.</p>
     </div>
 
     <div id="d1" style="padding:52px 0;border-top:1px solid #14141212">
@@ -249,7 +251,18 @@
     </div>
 
     <div id="d2" style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Decision 02 · Visibility</p>
+      <p class="label">Decision 02 · Simplicity</p>
+      <h2 class="hl">Fields per project type: requested, and cut</h2>
+      <p class="body">I considered adding another layer: deciding which project types display each field. This is for users who have different needs for different projects. “Father of the bride” is a field that's needed for a wedding project, but not for a corporate project.</p>
+      <dl class="dfacts col">
+        <dt>Evidence</dt><dd>I saw evidence of people asking for it.</dd>
+        <dt>Cut</dt><dd><b>For the sake of simplicity.</b> Every field shows on every project.</dd>
+        <dt>Why wait</dt><dd>I wanted to wait for user feedback before adding this layer of complexity.</dd>
+      </dl>
+    </div>
+
+    <div id="d3" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 03 · Visibility</p>
       <h2 class="hl">Ask about visibility only where a client can actually see the field</h2>
       <p class="body">Visibility to clients only matters for project fields: project fields hold details about a specific project and can be shown to the client in the portal; contact fields store information about the client and are never shown to them. So the contact modal drops the visible/hidden split entirely.</p>
       <div class="vs">
@@ -266,11 +279,12 @@
       </ol>
     </div>
 
-    <div id="d3" style="padding:52px 0;border-top:1px solid #14141212">
-      <p class="label">Decision 03 · Data rules</p>
-      <h2 class="hl">Rules for what happens after a field is created</h2>
-      <p class="body">Every field needed rules for after creation, since client data doesn’t stay static.</p>
+    <div id="d4" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 04 · One place</p>
+      <h2 class="hl">If you add a field, it's everywhere</h2>
+      <p class="body">Fields are managed in the modal only, to avoid confusion: I didn't want users to think they can add a one-off field. I also set the rules for what happens to a field after it’s created, since client data doesn’t stay static.</p>
       <dl class="dfacts col">
+        <dt>Where</dt><dd><b>Only in the fields modal</b>, in company settings, behind admin permissions. Not inside each project.</dd>
         <dt>Rename</dt><dd>Updates everywhere the field is already in use, <b>rather than breaking silently</b>.</dd>
         <dt>Change type</dt><dd>Not allowed. A field’s type locks once created, so a date field can’t quietly become a text field under existing data.</dd>
         <dt>Delete</dt><dd>Clears the field from the list but <b>keeps the values already saved</b> on projects, since removing a field shouldn’t mean losing a client’s history.</dd>

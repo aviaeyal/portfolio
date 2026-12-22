@@ -213,7 +213,7 @@
 
   <section style="max-width:900px;margin:0 auto;padding:0 28px">
     <div class="rolegrid" style="padding:52px 0 40px;display:grid;gap:20px">
-      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">End-to-end product design</span></div>
+      <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">ROLE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Sole product designer</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TEAM</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">PM · engineering · research</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">TIMELINE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">2024</span></div>
       <div><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.13em;color:#717684;display:block;margin-bottom:10px">SCOPE</span><span style="font:400 14.5px/1.4 'General Sans',sans-serif">Discovery → ship</span></div>
@@ -224,6 +224,7 @@
         <li>Mapped the permission flows: every interaction type and participant state</li>
         <li>Explored two directions for where per-person file access lives, and chose one</li>
         <li>Designed recipient control for the message feed, file sharing and file access</li>
+        <li>Set the defaults: all participants by default, and no history for people added later</li>
         <li>Designed the first-time experience that introduces the feature</li>
       </ul>
     </div>
@@ -250,8 +251,9 @@
     <nav class="keydec" aria-label="Key decisions">
       <p>KEY DECISIONS</p>
       <ol>
-        <li><a href="#d1"><span class="kn">01 · ONE PATTERN</span><span class="kt">Every message starts with who it's for</span><span class="kd">The same “see who, choose who” control in the feed, file sharing and file access.</span></a></li>
-        <li><a href="#d2"><span class="kn">02 · WHERE CONTROL LIVES</span><span class="kt">Per-person access in its own dialog</span><span class="kd">Recipients stay in the send flow; finer-grained access moves out of it.</span></a></li>
+        <li><a href="#d1"><span class="kn">01 · ONE PATTERN</span><span class="kt">Every message starts with who it's for</span><span class="kd">The same “see who, choose who” control everywhere. By default, still everyone.</span></a></li>
+        <li><a href="#d2"><span class="kn">02 · WHERE CONTROL LIVES</span><span class="kt">Per-person access in its own dialog</span><span class="kd">Permissions shown only to whoever needs them, to reduce mental load.</span></a></li>
+        <li><a href="#d3"><span class="kn">03 · PRIVACY</span><span class="kt">New participants don't see the past</span><span class="kd">Case-by-case was scoped out; privacy decided the default.</span></a></li>
       </ol>
     </nav>
   </section>
@@ -303,7 +305,7 @@
       <div class="fig anno zoom" style="margin-top:28px"><img src="../assets/selective-communication/comms-flowmap.png" loading="lazy" width="1752" height="818" alt="Project-communication permission flows mapped in four columns: Action (Send, View), Entity (file, reply, new message, feed items, messages and emails, files), Variations by entity (new file versus reshared file), and Variations by participant (non-project participants with view only, some project participants, all participants, and whether someone was present from the start or added after the project was in progress)"><span class="pin" style="left:64.1%;top:35.8%" aria-hidden="true">1</span><span class="pin" style="left:91%;top:56%" aria-hidden="true">2</span><span class="pin" style="left:97%;top:24.2%" aria-hidden="true">3</span></div>
       <ol class="anno-key">
         <li><span aria-hidden="true">1</span><div><b>Some participants, not all</b>: the core of the feature, for every kind of message and file.</div></li>
-        <li><span aria-hidden="true">2</span><div><b>Added mid-project</b>: should they see what came before? 61% wanted to decide case by case.</div></li>
+        <li><span aria-hidden="true">2</span><div><b>Added mid-project</b>: should they see what came before? 61% wanted to decide case by case. <a href="#d3" class="ilink">Decision 03</a></div></li>
         <li><span aria-hidden="true">3</span><div><b>Outside the project</b>: people who aren't participants get view-only access.</div></li>
       </ol>
       <p class="cap">The permission flows I mapped: action, entity, and every participant variation, down to whether someone added mid-project should see what came before.</p>
@@ -314,6 +316,7 @@
       <h2 class="hl">Every message starts with who it's for</h2>
       <p class="body">The release wasn't one screen. It was one mental model applied everywhere: see who, choose who. The feed composer, file sharing, and access management all got the same recipient control.</p>
       <dl class="dfacts col">
+        <dt>Default</dt><dd><b>The same as before: send to all participants in the project.</b> This way, people who don't need the feature are not affected by it and it doesn't slow their work. They can continue working just as before.</dd>
         <dt>Feed</dt><dd>Every message starts with <b>“Send to”</b>. Pick recipients from the project's participants, or add someone new without leaving the composer.</dd>
         <dt>File sharing</dt><dd>Per-recipient sending, with a view of <b>who already has access</b>, before anything sends.</dd>
         <dt>File access</dt><dd><b>One toggle per person.</b> Owners, admins, and super admins always keep access.</dd>
@@ -338,15 +341,27 @@
       <h2 class="hl">Per-person file access in its own dialog, not in the send flow</h2>
       <p class="body">For the share modal on a file, “who sees what” could live in more than one place. I explored two directions before committing.</p>
       <div class="vs">
-        <figure><div class="fig zoom"><span class="figbar">DIRECTION 1 · PERMISSIONS INLINE</span><img src="../assets/selective-communication/concept-inline.png" loading="lazy" width="1820" height="1290" alt="Concept one: the Share via link screen with authentication and a per-recipient list, each participant toggled individually for full access"></div><figcaption><b>EXPLORED</b>Authentication and per-recipient access built right into the Share via email and Share via link screens.</figcaption></figure>
+        <figure><div class="fig zoom"><span class="figbar">DIRECTION 1 · PERMISSIONS INLINE</span><img src="../assets/selective-communication/concept-inline.png" loading="lazy" width="1820" height="1290" alt="Concept one: the Share via link screen with authentication and a per-recipient list, each participant toggled individually for full access"></div><figcaption><b>REJECTED</b>Authentication and per-recipient access built right into the Share via email and Share via link screens.</figcaption></figure>
         <figure><div class="fig zoom"><span class="figbar">DIRECTION 2 · SEPARATE DIALOG</span><picture><source srcset="../assets/selective-communication/concept-modal.webp" type="image/webp"><img src="../assets/selective-communication/concept-modal.jpg" loading="lazy" width="820" height="603" alt="Concept two: a lean Share via link screen paired with a separate Manage file access modal that toggles per-participant access"></picture></div><figcaption><b>CHOSEN</b>A dedicated “Manage file access” dialog for per-participant control, kept separate from the send flow.</figcaption></figure>
       </div>
       <dl class="dfacts col" style="margin-top:32px">
+        <dt>Why not inline</dt><dd><b>I wanted to reduce mental load</b>, and only show the permissions to whoever needed the ability.</dd>
         <dt>In the send flow</dt><dd><b>Recipients and authentication</b>, inline, where the decision gets made.</dd>
         <dt>In its own dialog</dt><dd><b>Finer-grained, per-person access</b>, reachable from the share screen through Manage file access.</dd>
       </dl>
       <div class="zoom" style="width:100%;overflow:hidden;border:1px solid #14141216;border-radius:8px"><picture style="width:100%;display:block"><source srcset="../assets/selective-communication/ship-access-team.webp" type="image/webp"><img src="../assets/selective-communication/ship-access-team.jpg" loading="lazy" alt="The shipped Manage file access dialog with multiple participants: two clients and two team members, each with their own visibility toggle; the company owner's access locked on while a moderator can be toggled" style="width:100%;display:block"></picture></div>
       <p class="cap">SHIPPED: Manage file access with two clients and two team members. One toggle per person; owners, admins, and super admins always keep access.</p>
+    </div>
+
+    <div id="d3" style="padding:52px 0;border-top:1px solid #14141212">
+      <p class="label">Decision 03 · Privacy</p>
+      <h2 class="hl">People added mid-project can't see older communication</h2>
+      <p class="body">In the study, 61% wanted to decide case by case whether a new participant sees all past communication or only new communication. Deciding case by case was scoped out of the release, so I decided according to the privacy concern users had.</p>
+      <dl class="dfacts col">
+        <dt>Asked for</dt><dd>A case-by-case choice for each new participant (61% of 30 members).</dd>
+        <dt>Scoped out</dt><dd>The case-by-case choice.</dd>
+        <dt>Rule</dt><dd><b>New participants can't see older communication</b>, since they weren't a part of it.</dd>
+      </dl>
     </div>
 
     <div style="padding:52px 0;border-top:1px solid #14141212">
