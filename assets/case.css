@@ -42,7 +42,7 @@ section > div > div.stats + p.cap{max-width:700px;margin-left:max(0px,calc((100%
 /* Below the side-nav breakpoint the bottom case row becomes a fixed bar that always shows.
    !important overrides the row's inline padding and font size. */
 @media (max-width:1319px){
-  .caserow{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fbfbf9f2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #14141216!important;padding-bottom:env(safe-area-inset-bottom)}
+  .caserow{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fffffff2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid #14141216!important;padding-bottom:env(safe-area-inset-bottom)}
   .caserow > div{padding:16px 28px!important}
   .caserow .nx{font-size:17px!important;line-height:24px}
   .caserow .prev:hover{transform:translateX(-6px)}
