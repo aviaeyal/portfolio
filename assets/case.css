@@ -66,3 +66,11 @@ section > div > div.stats + p.cap{max-width:700px;margin-left:max(0px,calc((100%
 .pager a:focus-visible{outline:2px solid #121210;outline-offset:1px;border-radius:2px}
 @media (hover:none){.pager a{display:none}}
 @media (prefers-reduced-motion:reduce){.pager a{transition:opacity .2s}}
+
+/* Phones: the row with the back link and case count is dropped. The sticky top bar already shows the
+   name and links home, and the fixed bottom bar links to the previous and next case.
+   !important overrides the inline padding and layout on each page. */
+@media (max-width:640px){
+  div:has(> .backlink){display:none!important}
+  div:has(> .backlink) + header{padding-top:24px!important}
+}
